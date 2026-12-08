@@ -26,7 +26,27 @@
   #ks-print-copy dl>div{display:grid;grid-template-columns:33% minmax(0,1fr);gap:3mm}
   #ks-print-copy dt{color:#3a504a}#ks-print-copy dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;orphans:2;widows:2}
 }
+</style><style>#ksk-return-checkin .ua-list{display:grid;gap:.42rem}
+#ksk-return-checkin .ua-list>.nx-test-record,#ksk-return-checkin .ua-grade{margin:0;min-width:0}
+#ksk-return-checkin .ua-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0}
+#ksk-return-checkin .ua-head h3{font-size:1.03rem;margin:0}
+#ksk-return-checkin .ua-actions{display:flex;align-items:center;gap:.5rem;flex-shrink:0;white-space:nowrap}
+#ksk-return-checkin .ua-fields{display:grid;gap:.5rem .85rem;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.45rem;min-width:0}
+#ksk-return-checkin .ua-fields>.field{display:flex;flex-direction:column;justify-content:flex-start;gap:.18rem;min-width:0;margin:0}
+#ksk-return-checkin .ua-fields .field :is(input,select){width:100%;max-width:100%;min-width:0;height:2.65rem;margin:0;font-size:1rem;box-sizing:border-box}
+#ksk-return-checkin .ua-score-block{min-width:0;margin:.72rem 0 0;padding:0;border:0}
+#ksk-return-checkin .ua-score-block legend{font-size:.9rem;font-weight:650;padding:0}
+#ksk-return-checkin .ua-result,#ksk-return-checkin .ua-sections{grid-template-columns:repeat(4,minmax(0,1fr))}
+#ksk-return-checkin .ua-sections>label.field{align-self:stretch;display:grid;grid-template-rows:1fr auto;align-content:start}
+#ksk-return-checkin .ua-result>.field:has([data-ac-key=judgements]),#ksk-return-checkin .ua-result>.field:has([data-ac-key=comparable]){grid-column:span 2}
+#ksk-return-checkin .ua-remove{margin-top:.55rem}
+#ksk-return-checkin #ua-message:not([hidden]){margin:.45rem 0;color:var(--text);font-weight:600}
+@media(max-width:650px){#ksk-return-checkin .ua-result,#ksk-return-checkin .ua-sections{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#ksk-return-checkin .ua-identity,#ksk-return-checkin .ua-timing{grid-template-columns:minmax(0,1fr)}
+#ksk-return-checkin .ua-head{align-items:flex-start;flex-wrap:wrap}
+#ksk-return-checkin .ua-head .ua-actions{margin-inline-start:auto}}
 </style>
+
 
 
 <style>#public-preview-note{box-sizing:border-box;max-width:52rem;margin:.35rem auto;padding:.4rem .8rem;color:#203742;background:#eaf3f4;border-radius:.35rem;font:14px/1.4 system-ui,sans-serif}html[lang=ja] #public-preview-note [lang=en],html:not([lang=ja]) #public-preview-note [lang=ja]{display:none}@media print{#public-preview-note{display:none!important}}</style></head><body><aside id="public-preview-note"><span lang="en">Fictional preview · Use made-up answers only. Changes stay in this browser.</span><span lang="ja">架空の生徒のプレビューです。実際の個人情報は入力しないでください。変更はこのブラウザーに保存されます。</span></aside><section id="ksk-return-checkin" aria-label="Demo School student check-in">
@@ -766,6 +786,119 @@
 #ksk-return-checkin .fd-picker .rv-name-tools:empty{display:none}
 @media(pointer:coarse){#ksk-return-checkin .fd-direction label,#ksk-return-checkin .fd-choice{min-height:44px}}
 </style>
+<style>
+#ksk-return-checkin .nq-about .upr-head,#ksk-return-checkin .nq-about .ui-actions{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#ksk-return-checkin .nq-about :is(.upr-head h2,.upr-head h3){margin:0}
+#ksk-return-checkin .nq-about :is(.upr-profile,.nq-form,.nq-row){box-sizing:border-box;border:1px solid var(--line,#435956);border-radius:.5rem;padding:.55rem .8rem;margin:0 0 .45rem}
+#ksk-return-checkin .nq-about .ui-editor{background:var(--wash,#20332f);border-color:var(--green,#99d3b6)}
+#ksk-return-checkin .nq-about .nq-section{margin-top:1.1rem}
+#ksk-return-checkin .nq-about .nq-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+#ksk-return-checkin .nq-about :is(.nq-row p,.upr-profile p){margin:.15rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#ksk-return-checkin .nq-about .nq-row.upr-inline{display:block;border:0;padding:0}
+#ksk-return-checkin .nq-about .nq-list{padding:0;list-style:none;margin:0}
+#ksk-return-checkin .nq-about .nq-form{display:block;width:100%;max-width:none}
+#ksk-return-checkin .nq-about .ui-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin-top:.45rem}
+#ksk-return-checkin .nq-about .ui-wide{grid-column:1/-1}
+#ksk-return-checkin .nq-about :is(select,input,textarea){box-sizing:border-box;width:100%;max-width:100%}
+#ksk-return-checkin .nq-about .ui-save:not(:disabled){background:var(--green,#a5d9bb);color:var(--bg,#112320)}
+#ksk-return-checkin .nq-about .ui-save:disabled{opacity:.55}
+#ksk-return-checkin #kw-body .upr-new{font-size:1rem;margin:0 0 .35rem}
+#ksk-return-checkin #kw-body :is(.ui-editor,.ui-card) [hidden],#ksk-return-checkin #kw-body .la-add-row>[hidden]{display:none!important}
+#ksk-return-checkin #kw-body :is(.nx-award.ui-editor,.ca-editing.ui-editor){padding:.55rem .8rem}
+#ksk-return-checkin #kw-body :is(.nx-award.ui-editor>.fu-head,.ca-editing.ui-editor>.ca-head){padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:.6rem}
+#ksk-return-checkin #kw-body :is(.nx-award.ui-editor .md-award-actions,.ca-editing.ui-editor .ca-actions){display:flex;align-items:center;justify-self:end;gap:.55rem}
+#ksk-return-checkin #kw-body .ui-editor .upr-remove{margin-top:.4rem}
+@media(max-width:480px){#ksk-return-checkin .nq-about .ui-fields{grid-template-columns:minmax(0,1fr)}
+#ksk-return-checkin #kw-body :is(.nx-award.ui-editor>.fu-head,.ca-editing.ui-editor>.ca-head){display:flex;flex-direction:column;gap:.3rem}
+#ksk-return-checkin #kw-body :is(.nx-award.ui-editor .md-award-actions,.ca-editing.ui-editor .ca-actions){order:-1;align-self:flex-end}
+#ksk-return-checkin #kw-body :is(.nx-award.ui-editor>.fu-head,.ca-editing.ui-editor>.ca-head)>:not(.ui-actions){width:100%}}
+/* Keep the actions in the first row of the card at every viewport width. */
+#ksk-return-checkin #kw-body :is(.ca-editing.ui-editor,.nx-award.ui-editor){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;
+}
+#ksk-return-checkin #kw-body :is(.ca-editing.ui-editor>.ca-head,.nx-award.ui-editor>.fu-head){display:contents}
+#ksk-return-checkin #kw-body :is(.ca-editing.ui-editor>.ca-head,.nx-award.ui-editor>.fu-head)>.ui-actions{
+  grid-row:1;grid-column:2;align-self:center;justify-self:end;
+}
+#ksk-return-checkin #kw-body :is(.ca-editing.ui-editor,.nx-award.ui-editor)>.upr-new,
+#ksk-return-checkin #kw-body :is(.ca-editing.ui-editor,.nx-award.ui-editor)>.fb-key{grid-row:1;grid-column:1;margin:0}
+#ksk-return-checkin #kw-body :is(.ca-editing.ui-editor,.nx-award.ui-editor)>.upr-new+.fb-key{grid-row:2}
+#ksk-return-checkin #kw-body :is(.ca-editing.ui-editor .ca-title,.nx-award.ui-editor .nx-award-name,.ca-editing.ui-editor .ca-body,.nx-award.ui-editor .nx-award-form,.nx-award.ui-editor #up-award-warning){grid-column:1/-1;min-width:0;width:100%;box-sizing:border-box}
+#ksk-return-checkin #kw-body #ks-one-activity .ca-editing.ui-editor .ca-body{padding:3px 0 0}
+#ksk-return-checkin #kw-body #ks-one-activity .ca-editing.ui-editor>.fb-key{margin:0}
+#ksk-return-checkin .up-card{margin:.5rem 0;padding:.65rem .8rem;min-width:0;border:1px solid var(--border,#435657);border-radius:.45rem;overflow-wrap:anywhere}
+#ksk-return-checkin .up-editor{border-color:var(--accent,#acd8c4)}
+#ksk-return-checkin .up-head{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+#ksk-return-checkin .up-head h3,#ksk-return-checkin .up-schools h2,#ksk-return-checkin .up-children h4{margin:0;font-size:1.05rem}
+#ksk-return-checkin .up-head button,#ksk-return-checkin .up-search button{white-space:nowrap;flex-shrink:0}
+#ksk-return-checkin .up-actions{display:flex;gap:.8rem;align-items:center}
+#ksk-return-checkin .up-grid{display:grid;gap:.65rem;margin-top:.45rem}
+#ksk-return-checkin .up-grid fieldset{margin:0;border:0;padding:0;min-width:0}
+#ksk-return-checkin .up-grid legend{padding:0;margin-bottom:.2rem;font-weight:650}
+#ksk-return-checkin .up-dir,#ksk-return-checkin .up-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.15rem .6rem}
+#ksk-return-checkin .up-places label,#ksk-return-checkin .up-dir label,#ksk-return-checkin .up-prompt{display:flex;align-items:center;gap:.4rem;padding:.25rem .1rem}
+#ksk-return-checkin .up-dir input,#ksk-return-checkin .up-places input,#ksk-return-checkin .up-prompt input{width:1.1rem;height:1.1rem;flex-shrink:0;margin:0}
+#ksk-return-checkin .up-search{display:flex;align-items:flex-end;gap:.4rem;flex-wrap:wrap}
+#ksk-return-checkin .up-search .field{flex:1 1 10rem;min-width:0}
+#ksk-return-checkin .up-grid .field{margin:0}
+#ksk-return-checkin .up-line,#ksk-return-checkin .up-answer,#ksk-return-checkin .up-error,#ksk-return-checkin .up-undo{margin:.35rem 0 0}
+#ksk-return-checkin .up-answer{white-space:pre-wrap}
+#ksk-return-checkin .up-error{color:light-dark(#8a4000,#ffd49a)}
+#ksk-return-checkin .up-error[hidden]{display:none}
+#ksk-return-checkin .up-danger,#ksk-return-checkin .up-children{margin-top:.5rem}
+#ksk-return-checkin .up-child{padding:.45rem 0}
+#ksk-return-checkin .up-alias select{max-width:100%;width:100%;margin-top:.3rem;text-overflow:ellipsis}
+#ksk-return-checkin .up-schools{margin-top:1rem}
+#ksk-return-checkin .up-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+#ksk-return-checkin .up-places{grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr))}
+
+
+#ksk-return-checkin {
+  --entry-pad-y:9px; --entry-pad-x:12px; --entry-gap:8px; --field-gap:7px 12px;
+  --entry-border:var(--line); --entry-editor-border:var(--green);
+}
+#ksk-return-checkin #kw-body :is(.ui-card,.ui-editor) {
+  box-sizing:border-box; min-width:0; max-width:100%; margin:0 0 var(--entry-gap);
+  padding:var(--entry-pad-y) var(--entry-pad-x); border:1px solid var(--entry-border); border-radius:8px;
+}
+#ksk-return-checkin #kw-body .ui-editor {
+  border-color:var(--entry-editor-border);
+  background:color-mix(in srgb,var(--wash) 44%,var(--paper));
+}
+#ksk-return-checkin #kw-body .ui-actions {
+  display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; min-width:0;
+}
+#ksk-return-checkin #kw-body .ui-fields {
+  display:grid; grid-template-columns:var(--form-columns,repeat(3,minmax(0,1fr))); align-items:start; gap:var(--field-gap);
+}
+#ksk-return-checkin .ua-identity,#ksk-return-checkin .ua-timing{--form-columns:repeat(2,minmax(0,1fr))}
+#ksk-return-checkin .ua-result,#ksk-return-checkin .ua-sections{--form-columns:repeat(4,minmax(0,1fr))}
+#ksk-return-checkin #kw-body .ua-list{gap:0}
+#ksk-return-checkin #kw-body .ui-wide {grid-column:1/-1}
+#ksk-return-checkin #kw-body .ui-fields > * {min-width:0}
+#ksk-return-checkin #kw-body .ui-save {
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px;
+  border:1px solid var(--green);border-radius:6px;padding:4px 12px;
+  background:var(--green);color:var(--on);font-weight:650;text-decoration:none;
+}
+#ksk-return-checkin #kw-body .ui-save:disabled {
+  opacity:1;cursor:default;background:var(--thin);color:var(--sub);border-color:var(--line);
+}
+#ksk-return-checkin #kw-body :is(.ui-card,.ui-editor) button {white-space:nowrap}
+#ksk-return-checkin #kw-body :is(.ui-card,.ui-editor) :is(input,select,textarea){max-width:100%;box-sizing:border-box}
+#ksk-return-checkin #kw-body .ui-editor :focus-visible {outline:2px solid var(--green);outline-offset:2px}
+#ksk-return-checkin[data-outro=done] nav[hidden]{display:none!important}
+@media(max-width:620px){
+  #ksk-return-checkin #kw-body .ui-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:460px){
+  #ksk-return-checkin #kw-body .ui-fields{grid-template-columns:minmax(0,1fr)}
+  #ksk-return-checkin #kw-body :is(.ua-result,.ua-sections){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #ksk-return-checkin #kw-body .ui-actions button{min-height:40px}
+}
+
+</style>
 <script>(() => {
     'use strict';
     const root = document.getElementById('ksk-return-checkin');
@@ -891,7 +1024,8 @@
         saveState = v;
         const messages = { saved: ['Saved', '保存済み'], saving: ['Saving…', '保存中…'], failed: ['Couldn’t save. Try again.', '保存できませんでした。もう一度お試しください。'], session: ['Available only while this window is open.', 'この画面を閉じると入力内容が消えます。'] };
         const on = state.location === 'form' || state.location === 'review', failed = ['failed', 'session'].includes(v);
-        by('save').textContent = on && messages[v] ? tr(...messages[v]) : '';
+        const editingEntry = state.location === 'form' && !!by('body').querySelector('.ui-editor,.ca-editing,.nx-award [data-pl-key="title"]');
+        by('save').textContent = editingEntry && (v === 'saved' || v === 'saving') ? tr('Editing', '編集中') : on && messages[v] ? tr(...messages[v]) : '';
         by('tools').innerHTML = !on ? '' : failed ? btn('retry', tr('Retry save', '保存をやり直す'), 'link') : v ? '' : btn('pause', tr('Save', '保存'), 'link');
         root.querySelector('footer').hidden = !(on || state.location === 'welcome');
         if (activityBridge) {
@@ -946,10 +1080,10 @@
             body = '<ol class="welcome-steps">' + sectionLabels.map((_, k) => '<li><span aria-hidden="true">' + (k + 1) + '</span><div>' + esc(section(k)) + (outline[k] ? '<small>' + esc(outline[k]) + '</small>' : '') + '</div></li>').join('') + '</ol>';
             if (state.returningWelcome) {
                 body = '<p class="oc-return-status">' + esc(tr('Your answers are saved in this browser.', 'このブラウザーに回答が保存されています。')) + '</p>' + body;
-                nav = btn('start', tr('Open my check-in', '最初から確認する'), 'primary') + btn('see', tr('View saved answers', '保存した回答を見る'), 'secondary');
+                nav = btn('start', tr('Review each section', '項目ごとに見直す'), 'primary') + btn('see', tr('See all my answers', '回答を一覧で見る'), 'secondary');
             }
             else
-                nav = btn('start', tr('Start!', 'はじめる'), 'primary') + '<small class="welcome-time">' + esc(estimatedTime()) + '</small>';
+                nav = btn('start', tr('Start', 'はじめる'), 'primary') + '<small class="welcome-time">' + esc(estimatedTime()) + '</small>';
         }
         else if (loc === 'form') {
             body = dataPages.includes(state.page) ? myDataContent(state.page) : state.page === 'universities' ? openingContent('destinations') + planContent('universities') : openingContent(state.page);
@@ -961,7 +1095,7 @@
         }
         else {
             body = outroReceipt();
-            nav = btn('outro-download', tr('Download my answers', '回答をダウンロード'), 'primary') + btn('outro-print', tr('Print or save PDF', '印刷・PDFで保存'), 'secondary') + btn('see', tr('View or edit answers', '回答の確認・編集'), 'link') + btn('outro-home', tr('Back to start', '最初の画面に戻る'), 'link oc-home');
+            nav = '';
         }
         if (typeof activityController?.capture === 'function')
             state.plans.activityDraft = activityController.capture();
@@ -972,6 +1106,7 @@
         by('nav').innerHTML = activityBridge ? '' : nav;
         mountActivityEditor();
         root.dataset.outro = loc === 'done' || loc === 'review' ? loc : '';
+        by('nav').hidden = loc === 'done';
         if (loc === 'review' || loc === 'done') {
             by('step').parentElement.hidden = true;
             by('track').hidden = loc === 'done';
@@ -1177,9 +1312,8 @@
     const openingAnswerKeys = ['help', 'paths', 'matters'];
     const openingOptions = {
         paths: [
-            ['jp', 'Japan only', '日本のみ'],
-            ['intl', 'Outside Japan only', '海外のみ'],
-            ['both', 'Japan and other countries', '日本と海外の両方']
+            ['jp', 'Domestic (Japan)', '国内（日本）'], ['intl', 'International (outside Japan)', '海外（日本以外）'],
+            ['both', 'Both', '国内と海外の両方'], ['undecided', 'Undecided', '未定']
         ],
         matters: [
             ['cn', 'China', '中国'], ['jp', 'Japan', '日本'], ['kr', 'Korea', '韓国'], ['sg', 'Singapore', 'シンガポール'],
@@ -1189,8 +1323,9 @@
             ['uk', 'UK', 'イギリス'], ['eu', 'Other European country', 'その他のヨーロッパの国']
         ]
     };
+    let uniformPlaceCatalog;
     const openingOriginal = {
-        paths: 'both', matters: ['jp', 'ca'], help: 'I’d like help comparing biology programs.'
+        paths: 'both', matters: ['jp', 'ca'], help: 'How can I compare biology programs?'
     };
     function openingCopy(value) { return Array.isArray(value) ? [...value] : value; }
     function openingDefaults() {
@@ -2139,7 +2274,7 @@
             const box = el.closest('.pl-entry');
             const name = planText(row).trim() || (group === 'activities' ? tr('New activity', '新しい活動') : tr('New award', '新しい受賞歴'));
             box.querySelector('[data-pl-entry-heading]').setAttribute('aria-label', name);
-            box.querySelector('.pl-entry-remove').setAttribute('aria-label', tr('Remove ' + name, name + 'を削除'));
+            box.querySelector('.pl-entry-remove')?.setAttribute('aria-label', tr('Remove ' + name, name + 'を削除'));
         }
         if (['hours', 'hoursFrom', 'hoursTo'].includes(key)) {
             const box = el.closest('.rrow');
@@ -2734,7 +2869,7 @@
             const extra = [['Time of year', seasons[r.season]], ['Title or position', r.position], ['Organization name', r.org], ['Location (city or town)', r.location], [langText('Notes', 'メモ'), r.notes]];
             const btnSummary = '<button type="button" class="rs-edit" data-summary-edit="' + index + '" aria-label="Edit ' + e(r.name) + '">Edit</button>';
             const unsaved = drafts.has(index) ? '<span class="rs-unsaved">Unsaved changes</span>' : '';
-            return '<article class="ca-read rs-record" data-record-index="' + index + '" aria-label="' + e(r.name) + '">' +
+            return '<article class="ca-read rs-record ui-card" data-record-index="' + index + '" aria-label="' + e(r.name) + '">' +
                 '<div class="rs-line"><div class="rs-name"><h2>' + e(r.name) + '</h2><dl class="rs-meta">' + meta + '</dl></div>' +
                 btnSummary + '</div><dl class="rs-details">' + part('What you did', r.role) + extra.map(kv => part(...kv)).join('') + '</dl>' + unsaved +
                 '<dl class="rs-time">' + pair('Dates', period(r.start, r.end), 'date') + estimates + '</dl></article>';
@@ -2749,9 +2884,9 @@
             const details = '<details class="sc-section" data-activity-section="details"><summary>' + langText('Additional details', 'その他の詳細') + '</summary><div class="ca-grid sc-activity-details">' +
                 fbMonth('ca-start', 'data-key="start"', langText('Start month', '開始年月'), d.start) + fbMonth('ca-end', 'data-key="end"', langText('End month', '終了年月'), d.end) + field('season', 'Time of year', 'select', seasons) + text('position', 'Title or position', 'Team leader', 'チームリーダー') + text('org', 'Organization name', 'Oak Street Library', 'さくら図書館') + text('location', 'Location (city or town)', 'Tokyo', '東京') + field('notes', langText('Notes', 'メモ'), 'textarea') + '</div></details>';
             const editor = essentials + details + (active < records.length ? '<div>' + btn('remove', 'Remove activity', 'ca-link') + '</div>' : '');
-            return '<article aria-label="' + e(record.name || 'New activity') + '" data-record-index="' + active + '" class="ca-editing">' + fbRequiredKey() + '<div class="ca-head"><div class="ca-title">' + title + '</div><div class="ca-actions">' + btn('cancel', 'Cancel', 'ca-link') + btn('action', 'Save', 'ca-btn ca-main') + '</div></div><div class="ca-body">' + editor + '</div></article>';
+            return '<article aria-label="' + e(record.name || 'New activity') + '" data-record-index="' + active + '" class="ca-editing ui-editor">' + (active === records.length ? '<h3 class="upr-new">' + langText('New activity', '新しい活動') + '</h3>' : '') + fbRequiredKey() + '<div class="ca-head"><div class="ca-title">' + title + '</div><div class="ca-actions ui-actions">' + btn('cancel', 'Cancel', 'ca-link') + btn('action', 'Save', 'ca-btn ca-main ui-save') + '</div></div><div class="ca-body">' + editor + '</div></article>';
         }
-        function draw() { root.classList.toggle('sc-writing', !!draft); const pending = drafts.get(records.length); const tail = !pending ? '' : active === records.length ? renderEditor() : '<div class="ca-empty rs-pending-add"><span>' + e(pending.name.trim() || 'New activity') + ' (unsaved)</span><button type="button" class="ca-link" data-resume-add>Continue editing</button></div>'; wrap.innerHTML = records.map((r, i) => removed.has(i) ? '<div class="ca-empty">' + e(r.name) + ' removed. <button type="button" class="ca-link" data-summary-undo="' + i + '" aria-label="Undo removal of ' + e(r.name) + '">Undo</button></div>' : i === active && draft ? renderEditor() : renderSummary(r, i)).join('') + tail; }
+        function draw() { root.classList.toggle('sc-writing', !!draft); root.querySelector('#ax-add').hidden = !!draft; const pending = drafts.get(records.length); const tail = !pending ? '' : active === records.length ? renderEditor() : '<div class="ca-empty rs-pending-add"><span>' + e(pending.name.trim() || 'New activity') + ' (unsaved)</span><button type="button" class="ca-link" data-resume-add>Continue editing</button></div>'; wrap.innerHTML = records.map((r, i) => removed.has(i) ? '<div class="ca-empty">' + e(r.name) + ' removed. <button type="button" class="ca-link" data-summary-undo="' + i + '" aria-label="Undo removal of ' + e(r.name) + '">Undo</button></div>' : i === active && draft ? renderEditor() : renderSummary(r, i)).join('') + tail; }
         function stash() {
             if (active < 0 || !draft)
                 return;
@@ -2778,6 +2913,7 @@
             checked = !!layouts.get(i)?.checked;
             savedIndex = -1;
             draw();
+            wrap.querySelectorAll('[data-summary-edit],[data-summary-undo]').forEach(el => el.hidden = true);
             const prev = layouts.get(i);
             if (prev) {
                 const open = prev.opened || { time: prev.details[0], details: prev.details[2] || prev.details[3] };
@@ -2785,7 +2921,7 @@
                 if (checked)
                     showErrors(issues(), false);
             }
-            focusAt($(fresh || keyboard ? '#ca-name' : '#ca-action'), fresh);
+            focusAt($('#ca-name'), fresh);
             ann(fresh ? 'Editing new activity.' : 'Editing ' + record.name + '.');
         }
         function endEdit(message) { const i = active, unsavedAdd = i === records.length; drafts.delete(i); layouts.delete(i); checked = false; draft = null; active = -1; record = records[i] || records[0]; draw(); focusAt(unsavedAdd ? $('#ax-add') : wrap.querySelector('[data-summary-edit="' + i + '"]'), unsavedAdd); ann(message); }
@@ -2992,13 +3128,9 @@
         root.addEventListener('keydown', ev => {
             if (ev.key !== 'Escape' || !draft)
                 return;
-            const pane = ev.target.closest('details[open]');
-            if (pane) {
-                pane.open = false;
-                pane.querySelector('summary')?.focus();
-            }
-            else
-                endEdit('Changes canceled.');
+            endEdit('Changes canceled.');
+            syncDraft();
+            repaintLanguage();
             ev.preventDefault();
         });
         function localizeActivity(root, lang) {
@@ -3142,34 +3274,25 @@
         function beforeLeave(action) {
             if (writing)
                 return false;
-            if (action !== 'next') {
+            if (action === 'language') {
                 syncDraft();
                 return true;
             }
-            if (null && drafts.size) {
-                if (!draft) {
-                    const i = drafts.keys().next().value;
-                    openEdit(i, false, i === records.length);
-                }
-                live.className = 'ca-live';
-                live.textContent = langText('Save or cancel your changes to continue.', '先に変更を保存するか、キャンセルしてください。');
-                focusAt($('#ca-action'));
-                return false;
-            }
-            const ordered = [...drafts.keys()].sort((a, b) => a - b);
-            for (const i of ordered) {
-                const fresh = i === records.length;
-                if (active !== i || !draft)
-                    openEdit(i, false, fresh);
-                if (fresh && JSON.stringify(draft) === JSON.stringify(makeBlank())) {
-                    endEdit('');
-                    continue;
-                }
-                save();
-                if (draft) {
-                    syncDraft();
-                    repaintLanguage();
+            for (const [i, pending] of [...drafts]) {
+                const original = i === records.length ? makeBlank() : records[i];
+                if (JSON.stringify(pending) !== JSON.stringify(original)) {
+                    if (!draft || active !== i)
+                        openEdit(i, false, i === records.length);
+                    live.className = 'ca-live';
+                    live.textContent = langText('Save your changes or select Cancel.', '変更を保存するか、キャンセルしてください。');
+                    focusAt($('#ca-action'));
                     return false;
+                }
+                if (active === i && draft)
+                    endEdit('');
+                else {
+                    drafts.delete(i);
+                    layouts.delete(i);
                 }
             }
             syncDraft();
@@ -3594,6 +3717,7 @@
             return row ? row[0] : 'text:' + text.trim();
         };
         const samePlace = (a, b) => codeFor(a) === codeFor(b) || norm(placeName(a)) === norm(placeName(b));
+        uniformPlaceCatalog = { destinations, placeName, codeFor, placeCode, samePlace };
         const val = k => k === 'note' ? state.opening.note : state.opening.answers[k];
         const hasDraft = k => Object.hasOwn(state.opening.drafts, k);
         const arr = v => Array.isArray(v) ? v : [];
@@ -3947,219 +4071,175 @@
         const rows = () => Array.isArray(state.opening.quickSnippets) ? state.opening.quickSnippets : [];
         const draft = () => state.opening.quickSnippetEdit || null;
         const label = r => r.category === 'custom' ? String(r.customLabel ?? '').trim() : topic(r.category);
-        const blank = () => ({ id: null, category: (categories.find(c => !rows().some(r => r.category === c[0])) || categories[0])[0], customLabel: '', text: '' });
-        const hasDraft = d => !!(String(d?.text || '').trim() || d?.category === 'custom' && String(d.customLabel || '').trim());
-        const ensure = () => state.opening.quickSnippetEdit || (state.opening.quickSnippetEdit = blank());
-        const newID = () => String(globalThis.crypto?.randomUUID?.() || ('s-' + Date.now() + '-' + Math.random().toString(36).slice(2)));
-        const cap = 240;
-        let removed = null;
         const e = s => esc(String(s ?? ''));
-        const button = (act, text, attr = '', cls = 'link') => '<button type="button" class="' + cls + '" data-act="' + act + '" ' + attr + '>' + e(text) + '</button>';
-        const opts = k => categories.map(c => '<option value="' + c[0] + '"' + (c[0] === k ? ' selected' : '') + '>' + e(topic(c[0])) + '</option>').join('') +
-            '<option value="custom"' + (k === 'custom' ? ' selected' : '') + '>' + e(tr('Add my own label…', '自分で項目名をつける…')) + '</option>';
-        const canStore = d => Boolean(String(d.text || '').trim() && (d.category !== 'custom' || String(d.customLabel ?? '').trim()));
-        const focus = id => root.querySelector('#' + id)?.focus({ preventScroll: true });
-        const drawFocus = id => { draw(); if (id)
-            focus(id); };
+        const T = (a, b) => e(tr(a, b));
+        const button = (act, text, attrs = '', cls = 'link') => '<button type="button" class="' + cls + '" data-act="' + act + '" ' + attrs + '>' + e(text) + '</button>';
+        const B = (act, en, ja, attr, cls) => button(act, tr(en, ja), attr, cls);
+        const focus = id => document.getElementById(id)?.focus();
+        const drawTo = id => { draw(); focus(id); };
         const snButtonId = id => 'nq-edit-' + id;
-        const form = d => '<div class="nq-form">' +
-            '<select id="nq-topic" data-opening-field="qs_topic" aria-label="' + e(tr('Topic', '項目')) + '">' + opts(d.category) + '</select>' +
-            '<div id="nq-custom-field"' + (d.category === 'custom' ? '' : ' hidden') + '><input id="nq-custom" type="text" maxlength="80" autocomplete="off" data-opening-field="qs_custom" aria-label="' + e(tr('My label', '自分の項目名')) + '" placeholder="' + e(tr('My label', '自分の項目名')) + '" value="' + e(d.customLabel ?? '') + '"></div>' +
-            '<textarea id="nq-text" rows="3" data-opening-field="qs_text" maxlength="' + cap + '" aria-label="' + e(tr('Your snippet', 'ひとこと')) + '" placeholder="' + e(prompt(d.category)) + '">' + e(d.text) + '</textarea>' +
-            '<p id="nq-error" class="nq-error" role="alert" hidden></p><div class="nq-tools">' +
-            button('nq-save', d.id ? tr('Save', '保存') : tr('+ Add', '＋ 追加'), canStore(d) ? '' : 'disabled', 'secondary') +
-            (d.id ? button('nq-cancel', tr('Cancel', 'キャンセル')) : button('nq-discard', tr('Discard draft', '下書きを破棄'), hasDraft(d) ? '' : 'hidden')) + '</div></div>';
+        const allowed = d => categories.filter(c => !rows().some(r => r.category === c[0]) || d?.id && rows().find(r => r.id === d.id)?.category === c[0]);
+        const blank = () => ({ id: null, category: allowed(null)[0]?.[0] || 'custom', customLabel: '', text: '' });
+        const canStore = d => !!(String(d.text || '').trim() && (d.category !== 'custom' || String(d.customLabel || '').trim()));
+        const isOpen = d => !!(d && (d.id || d.uniformOpen || String(d.text || '').trim() || String(d.customLabel || '').trim()));
+        const changed = d => { if (!isOpen(d))
+            return false; const x = rows().find(r => r.id === d.id); return !x ? !!(String(d.text || '').trim() || String(d.customLabel || '').trim()) : x.text !== d.text || x.category !== d.category || (d.category === 'custom' && x.customLabel !== d.customLabel); };
+        const prof = o => o.profileEditor;
+        const hasProfChanges = o => prof(o) && (prof(o).name !== rosterName(o) || prof(o).intro !== String(o.intro || ''));
+        const key = () => globalThis.crypto?.randomUUID?.() || 'qs-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+        let removed = null;
+        const clsSave = 'ui-save secondary';
+        const form = d => {
+            const opts = allowed(d).map(c => '<option value="' + e(c[0]) + '"' + (d.category === c[0] ? ' selected' : '') + '>' + e(topic(c[0])) + '</option>').join('') +
+                '<option value="custom"' + (d.category === 'custom' ? ' selected' : '') + '>' + T('Add my own label…', '自分で項目名をつける…') + '</option>';
+            return '<div class="nq-form ui-editor" data-personal-editor="snippet"><div class="upr-head"><h3>' + (d.id ? T('Edit snippet', 'ひとことを編集') : T('New snippet', '新しいひとこと')) + '</h3><div class="ui-actions">' +
+                B('nq-cancel', 'Cancel', 'キャンセル') + B('nq-save', 'Save', '保存', canStore(d) ? '' : 'disabled', clsSave) + '</div></div><div class="ui-fields">' +
+                '<select id="nq-topic" data-opening-field="qs_topic" aria-label="' + T('Topic', '項目') + '">' + opts + '</select>' +
+                '<div id="nq-custom-field"' + (d.category === 'custom' ? '' : ' hidden') + '><input id="nq-custom" data-opening-field="qs_custom" maxlength="80" placeholder="' + T('My label', '自分の項目名') + '" aria-label="' + T('My label', '自分の項目名') + '" value="' + e(d.customLabel) + '"></div>' +
+                '<textarea class="ui-wide" id="nq-text" data-opening-field="qs_text" rows="2" maxlength="240" aria-label="' + T('Your snippet', 'ひとこと') + '" placeholder="' + e(prompt(d.category)) + '">' + e(d.text) + '</textarea></div>' +
+                '<p role="alert" id="nq-error" hidden></p>' + (d.id ? B('nq-remove', 'Remove', '削除', 'data-snippet="' + e(d.id) + '"', 'link upr-remove') : '') + '</div>';
+        };
         function snippets() {
-            const d = draft() || blank(), list = rows(), renderRow = r => {
-                const id = String(r.id), lx = label(r), inactive = d.id ? ' disabled' : '';
-                return '<li class="nq-row"' + (d.id === id ? ' aria-current="true"' : '') + '><div>' + (lx ? '<strong>' + e(lx) + '</strong>' : '') + '<p>' + e(r.text) + '</p></div>' +
-                    '<div class="nq-tools">' + button('nq-edit', tr('Edit', '編集'), 'id="' + e(snButtonId(id)) + '" data-snippet="' + e(id) + '"' + inactive) +
-                    button('nq-remove', tr('Remove', '削除'), 'data-snippet="' + e(id) + '"' + inactive) + '</div></li>';
-            };
-            const groups = [];
-            for (const r of list) {
-                const seed = !!r.demoSample;
-                let g = groups[groups.length - 1];
-                if (!g || g.seed !== seed) {
-                    g = { seed, items: [] };
-                    groups.push(g);
-                }
-                g.items.push(r);
-            }
-            const saved = groups.map(g => (g.seed ? '<small class="muted nq-demo">' + e(tr('Haru’s saved snippets', 'Haru が保存したひとこと')) + '</small>' : '') +
-                '<ul class="nq-list">' + g.items.map(r => d.id === r.id ? '<li class="nq-row nq-inline-edit" aria-current="true">' + form(d) + '</li>' : renderRow(r)).join('') + '</ul>').join('');
-            return '<section class="nq-section" aria-labelledby="nq-heading"><h2 id="nq-heading">' + e(tr('Quick snippets', 'ひとことプロフィール')) + ' <small>' + e(tr('Add as many as you like.', 'いくつでも追加できます。')) + '</small></h2>' +
-                saved + (removed ? '<div class="nq-undo">' + e(tr('Snippet removed.', 'ひとことを削除しました。')) + ' ' + button('nq-undo', tr('Undo', '元に戻す')) + '</div>' : '') +
-                (d.id ? '' : form(d)) + '</section>';
+            const d = draft(), active = isOpen(d), o = state.opening;
+            const list = rows().map(r => '<li class="nq-row' + (active && d.id === r.id ? ' upr-inline' : ' ui-card') + '">' + (active && d.id === r.id ? form(d) :
+                '<div><strong>' + e(label(r)) + '</strong><p>' + e(r.text) + '</p></div>' + (!active && !prof(o) ? B('nq-edit', 'Edit', '編集', 'id="' + e(snButtonId(r.id)) + '" data-snippet="' + e(r.id) + '"') : '')) + '</li>').join('');
+            return '<section class="nq-section" aria-labelledby="nq-heading"><h2 id="nq-heading">' + T('Quick snippets', 'ひとことプロフィール') + ' <small>' + T('(optional)', '（任意）') + '</small></h2>' +
+                (list ? '<ul class="nq-list">' + list + '</ul>' : '') + (removed ? '<div class="nq-undo">' + T('Snippet removed.', 'ひとことを削除しました。') + ' ' + B('nq-undo', 'Undo', '元に戻す', 'id="nq-undo"') + '</div>' : '') +
+                (active ? (d.id ? '' : form(d)) : prof(o) ? '' : B('nq-add', 'Add snippet', 'ひとことを追加', 'id="nq-add"', 'secondary')) + '</section>';
         }
         openingContent = function (page) {
             if (page !== 'intro')
                 return priorPage(page);
-            const o = state.opening, name = rosterName(o), address = addressName(o), salutation = address ? tr('Hi, I’m ' + address + '.', 'こんにちは、' + address + 'です。') : '';
-            return '<div class="nq-about"><label class="field nq-name" for="opening-preferred-name"><span>' + e(tr('What would you like your teachers to call you? (optional)', '先生にどう呼んでほしいですか？（任意）')) + '</span>' +
-                '<input type="text" id="opening-preferred-name" data-opening-field="preferred_name" autocomplete="off" maxlength="60" placeholder="' + e(tr('Leave blank to use ' + demoRoster.firstName, '空欄の場合は ' + demoRoster.firstName)) + '" value="' + e(name) + '"></label>' +
-                '<label class="field" for="opening-intro"><span>' + e(tr('Introduce yourself (optional)', '自己紹介（任意）')) + '</span>' +
-                '<textarea id="opening-intro" data-opening-field="intro" rows="3" maxlength="240" placeholder="' + e(salutation) + '">' + e(o.intro || '') + '</textarea></label>' +
-                snippets() + '</div>';
+            const o = state.opening, p = prof(o), active = isOpen(draft()), heading = T('Introduction', '自己紹介');
+            const intro = !p ? '<article class="ui-card upr-profile"><div class="upr-head"><h2>' + heading + '</h2>' + (!active ? B('nq-profile-edit', 'Edit', '編集', 'id="nq-profile-edit"') : '') + '</div><div><strong>' + T('Preferred name', '呼んでほしい名前') + '</strong> ' + e(addressName(o)) + '</div>' + (o.intro ? '<p>' + e(o.intro) + '</p>' : '') + '</article>' :
+                '<article class="ui-editor upr-profile"><div class="upr-head"><h2>' + heading + '</h2><div class="ui-actions">' + B('nq-profile-cancel', 'Cancel', 'キャンセル') + B('nq-profile-save', 'Save', '保存', '', clsSave) + '</div></div><div class="ui-fields"><label class="field"><span>' + T('What would you like your teachers to call you?', '先生にどう呼んでほしいですか？') + '</span><input id="opening-preferred-name" maxlength="60" data-opening-field="qs_name" placeholder="' + e(demoRoster.firstName) + '" value="' + e(p.name) + '"></label>' +
+                    '<label class="field ui-wide"><span>' + T('Introduce yourself (optional)', '自己紹介（任意）') + '</span><textarea id="opening-intro" rows="2" maxlength="240" data-opening-field="qs_intro" placeholder="' + T('e.g. I draw birds on my walk to school.', '例：通学路で見かけた鳥の絵を描いています。') + '">' + e(p.intro) + '</textarea></label></div><p role="alert" id="nq-error" hidden></p></article>';
+            return '<div class="nq-about">' + intro + snippets() + '</div>';
         };
-        function closeEditor() {
-            const o = state.opening;
-            delete o.quickSnippetEdit;
-            if (o.quickSnippetBackground) {
-                o.quickSnippetEdit = o.quickSnippetBackground;
-                delete o.quickSnippetBackground;
-            }
-        }
-        function fail(id, txt) {
-            const err = root.querySelector('#nq-error'), el = root.querySelector('#' + id);
-            if (err) {
-                err.textContent = txt;
-                err.hidden = false;
-            }
-            el?.setAttribute('aria-invalid', 'true');
-            el?.setAttribute('aria-describedby', 'nq-error');
-            focus(id);
-            return false;
-        }
-        function valid(d) {
-            if (!d)
-                return true;
-            if (!String(d.text || '').trim())
-                return !d.id || fail('nq-text', tr('Write a snippet, or select Cancel.', 'ひとことを書くか、キャンセルを選んでください。'));
-            if (d.category === 'custom' && !String(d.customLabel ?? '').trim())
-                return fail('nq-custom', tr('Enter a label.', '項目名を入力してください。'));
-            return true;
-        }
-        function storeRow(d) {
-            const list = rows().slice(), index = d.id ? list.findIndex(r => r.id === d.id) : -1;
-            const r = { ...(index >= 0 ? list[index] : {}), id: d.id || newID(), category: d.category, text: String(d.text).trim().slice(0, cap) };
-            delete r.demoSample;
-            if (r.category === 'custom')
-                r.customLabel = String(d.customLabel).trim();
-            else
-                delete r.customLabel;
-            if (index >= 0)
-                list[index] = r;
-            else
-                list.push(r);
-            state.opening.quickSnippets = list;
-            removed = null;
-            return r.id;
-        }
+        const close = () => { const o = state.opening; delete o.quickSnippetEdit; if (o.quickSnippetBackground) {
+            o.quickSnippetEdit = o.quickSnippetBackground;
+            delete o.quickSnippetBackground;
+        } };
+        function warn() { const p = root.querySelector('#nq-error'); if (p) {
+            p.textContent = tr('Save your changes or select Cancel.', '変更を保存するか、キャンセルしてください。');
+            p.hidden = false;
+            p.tabIndex = -1;
+            p.focus();
+        } }
         openingEdit = function (el, kind) {
-            const k = el?.dataset?.openingField;
-            if (!k?.startsWith('qs_')) {
-                const handled = priorEdit(el, kind);
-                if (k === 'preferred_name' && handled) {
-                    const nm = addressName(state.opening);
-                    const intro = root.querySelector('#opening-intro');
-                    if (intro)
-                        intro.placeholder = nm ? tr('Hi, I’m ' + nm + '.', 'こんにちは、' + nm + 'です。') : '';
-                }
-                return handled;
+            const k = el?.dataset?.openingField, o = state.opening;
+            if (k === 'qs_name' || k === 'qs_intro') {
+                if (prof(o))
+                    prof(o)[k === 'qs_name' ? 'name' : 'intro'] = el.value;
+                return true;
             }
-            const d = ensure();
+            if (!k?.startsWith('qs_'))
+                return priorEdit(el, kind);
+            const d = draft();
+            if (!d)
+                return false;
             if (k === 'qs_topic') {
-                if (!C(el.value) && el.value !== 'custom')
+                if (el.value !== 'custom' && !allowed(d).some(c => c[0] === el.value))
                     return false;
                 d.category = el.value;
             }
-            else if (k === 'qs_custom')
-                d.customLabel = el.value.slice(0, 80);
             else if (k === 'qs_text')
-                d.text = el.value.slice(0, cap);
+                d.text = el.value;
+            else if (k === 'qs_custom')
+                d.customLabel = el.value;
             else
                 return false;
-            const text = root.querySelector('#nq-text'), cf = root.querySelector('#nq-custom-field'), save = root.querySelector('[data-act="nq-save"]'), err = root.querySelector('#nq-error');
-            const discard = root.querySelector('[data-act="nq-discard"]');
-            if (discard)
-                discard.hidden = !hasDraft(d);
-            if (text)
-                text.placeholder = prompt(d.category);
-            if (cf)
-                cf.hidden = d.category !== 'custom';
-            if (save)
-                save.disabled = !canStore(d);
-            if (err) {
-                err.textContent = '';
-                err.hidden = true;
-            }
-            for (const bad of root.querySelectorAll('.nq-form [aria-invalid]')) {
-                bad.removeAttribute('aria-invalid');
-                bad.removeAttribute('aria-describedby');
-            }
+            root.querySelector('#nq-text').placeholder = prompt(d.category);
+            root.querySelector('#nq-custom-field').hidden = d.category !== 'custom';
+            root.querySelector('[data-act="nq-save"]').disabled = !canStore(d);
+            root.querySelector('#nq-error').hidden = true;
             if (k === 'qs_topic' && kind === 'change' && d.category === 'custom')
                 focus('nq-custom');
             return true;
         };
-        openingAction = function (act, el) {
-            if (!act.startsWith('nq-'))
-                return priorAct(act, el);
-            const o = state.opening, id = el.dataset.snippet, list = rows(), index = list.findIndex(r => r.id === id), d = draft();
-            if (act === 'nq-edit' && index !== -1 && !d?.id) {
-                if (d)
-                    o.quickSnippetBackground = { ...d };
-                o.quickSnippetEdit = { ...list[index] };
+        openingAction = function (a, el) {
+            if (!a.startsWith('nq-'))
+                return priorAct(a, el);
+            const o = state.opening, list = rows(), d = draft(), id = el.dataset.snippet, idx = list.findIndex(r => r.id === id);
+            if (a === 'nq-profile-edit' && !isOpen(d)) {
+                o.profileEditor = { name: rosterName(o), intro: String(o.intro || '') };
+                drawTo('opening-preferred-name');
+            }
+            if (a === 'nq-profile-save' && prof(o)) {
+                o.preferred_name = prof(o).name.trim();
+                o.intro = prof(o).intro.trim();
+                delete o.profileEditor;
+                drawTo('nq-profile-edit');
+            }
+            if (a === 'nq-profile-cancel') {
+                delete o.profileEditor;
+                drawTo('nq-profile-edit');
+            }
+            if (a === 'nq-add' && !isOpen(d) && !prof(o)) {
+                o.quickSnippetEdit = { ...blank(), uniformOpen: true };
                 removed = null;
-                drawFocus('nq-text');
+                drawTo('nq-topic');
             }
-            if (act === 'nq-discard' && !d?.id) {
-                delete o.quickSnippetEdit;
-                drawFocus('nq-text');
-            }
-            if (act === 'nq-cancel' && d?.id) {
-                closeEditor();
-                drawFocus(snButtonId(d.id));
-            }
-            if (act === 'nq-save' && d && canStore(d) && valid(d)) {
-                const wasEdit = !!d.id, rid = storeRow(d);
-                closeEditor();
-                drawFocus(wasEdit ? snButtonId(rid) : 'nq-text');
-            }
-            if (act === 'nq-remove' && index !== -1 && !d?.id) {
-                removed = { row: list[index], index };
-                o.quickSnippets = list.filter(r => r.id !== id);
-                draw();
-                root.querySelector('[data-act="nq-undo"]')?.focus({ preventScroll: true });
-            }
-            if (act === 'nq-undo' && removed) {
-                const next = list.slice();
-                next.splice(Math.min(next.length, removed.index), 0, removed.row);
-                o.quickSnippets = next;
-                const was = removed.row.id;
+            if (a === 'nq-edit' && idx >= 0 && !isOpen(d) && !prof(o)) {
+                o.quickSnippetEdit = { ...list[idx], uniformOpen: true };
                 removed = null;
-                drawFocus(snButtonId(was));
+                drawTo('nq-text');
+            }
+            if (a === 'nq-cancel' && d) {
+                close();
+                drawTo(d.id ? snButtonId(d.id) : 'nq-add');
+            }
+            if (a === 'nq-save' && d && canStore(d)) {
+                const index = list.findIndex(r => r.id === d.id), r = { ...(index < 0 ? {} : list[index]), id: d.id || key(), category: d.category, text: d.text.trim() };
+                delete r.demoSample;
+                if (r.category === 'custom')
+                    r.customLabel = d.customLabel.trim();
+                else
+                    delete r.customLabel;
+                const saved = list.slice();
+                if (index >= 0)
+                    saved[index] = r;
+                else
+                    saved.push(r);
+                o.quickSnippets = saved;
+                close();
+                drawTo(snButtonId(r.id));
+            }
+            if (a === 'nq-remove' && idx >= 0 && d?.id === id) {
+                removed = { row: list[idx], idx };
+                o.quickSnippets = list.filter((_, i) => i !== idx);
+                close();
+                drawTo('nq-undo');
+            }
+            if (a === 'nq-undo' && removed && !isOpen(d)) {
+                const saved = list.slice();
+                saved.splice(removed.idx, 0, removed.row);
+                o.quickSnippets = saved;
+                const rid = removed.row.id;
+                removed = null;
+                drawTo(snButtonId(rid));
             }
             return true;
         };
+        root.addEventListener('keydown', ev => {
+            if (ev.key !== 'Escape' || state.location !== 'form' || state.page !== 'intro')
+                return;
+            const cancel = root.querySelector('[data-act="nq-cancel"],[data-act="nq-profile-cancel"]');
+            if (cancel) {
+                ev.preventDefault();
+                cancel.click();
+            }
+        });
         move = function (a) {
-            if (state.location === 'form' && state.page === 'intro' && a === 'next') {
-                const d = draft();
-                const source = d?.id ? rows().find(r => r.id === d.id) : null;
-                const changed = source && (d.text !== source.text || d.category !== source.category || (d.category === 'custom' && d.customLabel !== source.customLabel));
-                if (changed || (!source && hasDraft(d))) {
-                    if (!valid(d)) {
-                        persist();
-                        return;
-                    }
-                    const error = root.querySelector('#nq-error');
-                    if (error) {
-                        error.hidden = false;
-                        error.textContent = source ? tr('Save your changes or select Cancel to continue.', '保存するか、キャンセルして次へ進んでください。') :
-                            tr('Add your snippet or discard the draft to continue.', 'ひとことを追加するか、下書きを破棄して次へ進んでください。');
-                        error.tabIndex = -1;
-                        error.focus();
-                    }
+            if (state.location === 'form' && state.page === 'intro' && ['next', 'back', 'outro-return'].includes(a)) {
+                const o = state.opening, d = draft();
+                if (changed(d) || hasProfChanges(o)) {
+                    warn();
                     return;
                 }
-                if (source) {
-                    closeEditor();
-                    if (hasDraft(draft())) {
-                        draw();
-                        move('next');
-                        return;
-                    }
-                }
+                if (isOpen(d))
+                    close();
+                delete o.profileEditor;
             }
             return priorMove(a);
         };
@@ -4843,8 +4923,8 @@
             }
             return [item(name, fields)];
         });
-        const counseling = answers([[tr('My question or request for help', '質問・相談したいこと'), o.answers.help],
-            [tr('My comment', '伝えておきたいこと'), o.note]]);
+        const counseling = answers([[tr('My question', '相談したいこと'), o.answers.help],
+            [tr('Notes about my plans', '進学について伝えておきたいこと'), o.note], ...rows(o.additionalQuestions).filter(v => typeof v === 'string' && v.trim()).map(v => [tr('Another question', 'ほかの質問'), v])]);
         return [
             { title: section(0), units: [unit('intro', txt('intro'), about)] },
             { title: section(1), units: [unit('tests', txt('tests'), tests), unit('gpa', txt('gpa'), gpa), unit('rank', txt('rank'), rank),
@@ -4871,7 +4951,7 @@
         }).join('');
     }
     function outroReview() {
-        const download = '<div class="oc-copy">' + btn('outro-download', tr('Download my answers', '回答をダウンロード'), 'secondary') + btn('outro-print', tr('Print or save PDF', '印刷・PDFで保存'), 'link') + '</div>';
+        const download = '<div class="oc-copy">' + btn('outro-download', tr('Download my answers', '回答をダウンロード'), 'secondary') + '</div>';
         const problem = outroProblem ? '<p class="oc-error" role="alert" id="oc-save-error" tabindex="-1">' + esc(tr('Your answers couldn’t be saved. Keep this page open and try again.', '回答を保存できませんでした。このページを閉じずに、もう一度お試しください。')) + '</p>' : '';
         return '<div class="oc-review">' + download + outroRender(outroGroups(), true) + problem + '</div>';
     }
@@ -4881,14 +4961,8 @@
         return new Intl.DateTimeFormat(state.lang === 'ja' ? 'ja-JP' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tokyo' }).format(new Date(stamp)) + ' JST';
     }
     function outroReceipt() {
-        const host = state.receiptStore === 'host';
-        const text = host ? tr('Your answers are saved in this check-in.', '回答を保存しました。') :
-            tr('Your answers are saved in this browser.', 'このブラウザーに回答を保存しました。ページを閉じても大丈夫です。');
-        const later = host ? tr('Reopen this check-in to add or change an answer.', '追加や変更は、このチェックインをもう一度開いてください。') :
-            tr('You can come back to add or change your answers.', 'あとから回答を追加・変更できます。');
-        const stamp = outroDate(state.submittedAt);
-        return '<div class="oc-receipt"><p>' + esc(text) + ' ' + btn('outro-close', tr('Close this tab', 'このタブを閉じる'), 'link oc-close') + '</p><p id="oc-close-hint" role="status" hidden></p><p>' + esc(later) + '</p>' +
-            (stamp ? '<small><time datetime="' + esc(state.submittedAt) + '">' + esc(stamp) + '</time></small>' : '') + '</div>';
+        const text = state.receiptStore === 'host' ? tr('Your answers are saved.', '回答を保存しました。') : tr('Your answers are saved in this browser.', 'このブラウザーに回答を保存しました。');
+        return '<div class="oc-receipt"><p>' + esc(text) + '</p><p>' + btn('outro-close', tr('Close this tab', 'このタブを閉じる'), 'link oc-close') + '</p><p id="oc-close-hint" role="status" hidden></p></div>';
     }
     async function outroFinish() {
         if (outroBusy || activityBridge || state.location !== 'review')
@@ -4967,7 +5041,7 @@
                 { demoSample: true, id: 'snippet-1', category: 'hobby', text: 'I draw the birds I see on my walk to school. I’m still learning which ones I can recognize by their calls.' },
                 { demoSample: true, id: 'snippet-2', category: 'custom', customLabel: 'A question I keep asking', text: 'How can you tell whether a pond is healthy just by looking at what lives in it?' }
             ];
-            s.opening.note = 'Could we look at a first-year assignment in biology and one in environmental policy? I’d like to see what students actually do in each.';
+            s.opening.note = '';
             s.academic.grade = '4.3';
             s.academic.scale = '5';
             s.academic.standing = '11-25';
@@ -4993,6 +5067,808 @@
             s.plans.universities[0].interest = 'keep';
             return s;
         };
+    })();
+    (() => {
+        const baseContent = myDataContent, baseInvalid = myDataInvalidControl;
+        const baseAction = academicAction, baseEdit = academicEdit, baseMove = move;
+        const isPage = p => ['tests', 'gpa', 'rank'].includes(p);
+        const cp = v => JSON.parse(JSON.stringify(v));
+        const draft = () => state.academic.uiDraft;
+        const current = () => state.location === 'form' && isPage(state.page) && draft()?.page === state.page ? draft() : null;
+        const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        const dirty = d => d && !eq(d.data, d.original);
+        const label = (en, ja) => esc(tr(en, ja));
+        const grTitle = p => p === 'gpa' ? tr('GPA', '評定平均') : tr('Class rank estimate', '学年での順位（目安）');
+        const testName = r => Object.hasOwn(academicExam, r?.type) ? academicName(r) : tr('Test', '試験');
+        const has = v => v != null && String(v).trim() !== '';
+        const editText = () => tr('Edit', '編集'), saveText = () => tr('Save', '保存'), cancelText = () => tr('Cancel', 'キャンセル');
+        const ctl = (a, text, attrs = '', classes = 'link') => '<button type="button" class="' + classes + '" data-act="' + a + '" ' + attrs + '>' + esc(text) + '</button>';
+        const select = x => root.querySelector(x);
+        const focus = s => select(s)?.focus();
+        const reset = () => { delete state.academic.uiDraft; state.academic.open = -1; state.academic.picker = false; state.academic.unitGradeOpen = false; state.academic.mdRankOpen = false; state.academic.mdGpaOpen = false; };
+        const presentGrade = (a, page) => page === 'gpa' ? (has(a.grade) || has(a.scale)) : has(a.standing);
+        const choiceNotice = () => tr('Save or cancel your changes to continue.', '保存またはキャンセルしてから次に進んでください。');
+        function insist(d) {
+            const el = select('#ua-message');
+            if (el) {
+                el.hidden = false;
+                el.textContent = choiceNotice();
+                el.focus();
+            }
+        }
+        function leaveIfClean() {
+            const d = current();
+            if (!d)
+                return true;
+            if (dirty(d)) {
+                insist(d);
+                return false;
+            }
+            reset();
+            return true;
+        }
+        const buttons = (d, saveAct, idx) => '<div class="ui-actions ua-actions">' +
+            ctl('ua-cancel', cancelText()) +
+            ctl(saveAct, saveText(), 'id="ua-save" aria-label="' + esc(saveText() + ' ' + (d.page === 'tests' ? testName(d.data) : grTitle(d.page))) + '"' + (idx == null ? '' : ' data-ai="' + idx + '"') + (d.page === 'tests' && !d.data.type ? ' disabled' : ''), 'link ui-save') + '</div>';
+        const msg = () => '<p id="ua-message" role="alert" tabindex="-1" hidden></p>';
+        function testFields(d, i) {
+            const row = d.data, src = document.createElement('template'), parts = { identity: [], timing: [], result: [], sections: [] };
+            if (d.index < 0) {
+                parts.identity.push(academicField('new', 'type', tr('Test:', '試験：'), row.type || '', { choices: [['', 'Select a test', '試験を選ぶ'], ...Object.entries(academicExam).map(([k, v]) => [k, v[0], v[1]])] }));
+            }
+            if (row.type && Object.hasOwn(academicExam, row.type)) {
+                src.innerHTML = academicTestFields(row, i);
+                for (const field of src.content.querySelectorAll('label.field')) {
+                    const el = field.querySelector('[data-ac-key]');
+                    if (!el)
+                        continue;
+                    const k = el.dataset.acKey;
+                    if (k === 'name' && !el.placeholder)
+                        el.placeholder = row.type === 'mock' ? tr('e.g. Common Test mock exam', '例：共通テスト模試') : tr('e.g. Cambridge C1 Advanced', '例：ケンブリッジ英検 C1 Advanced');
+                    if (k === 'judgements' && !el.placeholder)
+                        el.placeholder = tr('e.g. Kyoto University B', '例：京都大学 B判定');
+                    const warn = field.querySelector('[data-ac-warning]');
+                    if (warn) {
+                        warn.id = el.id + '-help';
+                        el.setAttribute('aria-describedby', warn.id);
+                    }
+                    const group = el.closest('.ac-section-fields') ? 'sections' : ['status', 'month'].includes(k) ? 'timing' : ['subject', 'name', 'grade', 'mockKind'].includes(k) ? 'identity' : 'result';
+                    parts[group].push(field.outerHTML);
+                }
+            }
+            const band = (k) => parts[k].length ? '<div class="ua-fields ua-' + k + ' ui-fields">' + parts[k].join('') + '</div>' : '';
+            const points = parts.result.length || parts.sections.length;
+            return band('identity') + band('timing') + (points ? '<fieldset class="ua-score-block"><legend>' + label('Scores', 'スコア') + '</legend>' + band('result') + band('sections') + '</fieldset>' : '');
+        }
+        function testEditor(d) {
+            const a = state.academic, i = d.index === -1 ? a.rows.length : d.index, name = d.index < 0 ? tr('New test', '新しい試験') : testName(a.rows[i]);
+            return '<article class="fu-record nx-test-record ua-test ui-editor" data-unit-test="' + i + '" data-new="' + (d.index < 0) + '" aria-labelledby="ua-test-title"><header class="ua-head"><h3 id="ua-test-title">' + esc(name) + '</h3>' + buttons(d, 'acad-done', i) + '</header>' + testFields(d, i) + msg() +
+                (d.index < 0 ? '' : '<div class="ua-remove">' + ctl('acad-remove', tr('Remove', '削除'), 'data-ai="' + i + '" aria-label="' + esc(tr('Remove ' + name, name + 'を削除')) + '"') + '</div>') + '</article>';
+        }
+        function testsPage() {
+            const a = state.academic, d = current(), newRow = !!d && d.index === -1;
+            const list = a.rows.map((r, i) => {
+                if (d && d.index === i)
+                    return testEditor(d);
+                if (!Object.hasOwn(academicExam, r?.type))
+                    return '';
+                const t = document.createElement('template');
+                t.innerHTML = academicRecord(r, i, false, testName(r), i + 1);
+                const el = t.content.querySelector('article');
+                if (el) {
+                    el.classList.add('ui-card', 'ua-test');
+                    el.setAttribute('aria-label', testName(r));
+                }
+                return t.innerHTML;
+            }).join('');
+            const undo = a.removed ? '<div class="nx-test-undo">' + label('Test removed.', '試験を削除しました。') + ' ' + ctl('acad-undo', tr('Undo', '元に戻す')) + '</div>' : '';
+            return '<section class="md-page md-tests records nx-tests ua-list">' + list + undo + (newRow ? testEditor(d) : !d ? '<div class="la-add-row">' + ctl('acad-pick', tr('Add test', '試験を追加'), '', 'secondary') + '</div>' : '') + '</section>';
+        }
+        function gradeRead(a, p) {
+            const fact = (en, ja, val) => has(val) ? '<div class="fu-pair"><dt>' + label(en, ja) + tr(':', '：') + '</dt> <dd>' + esc(val) + '</dd></div>' : '';
+            const selected = academicBands.find(v => v[0] === a.standing);
+            return '<dl class="fu-facts">' + (p === 'gpa' ?
+                fact('GPA', '評定平均', a.grade) + fact('Scale', '満点', a.scale) : fact('Estimate', '学年での順位（目安）', selected && a.standing ? tr(selected[1], selected[2]) : a.standing)) + '</dl>';
+        }
+        function gradePage(p) {
+            const a = state.academic, d = current(), name = grTitle(p), exists = presentGrade(a, p), act = 'md-' + p + '-edit';
+            if (!d && !exists)
+                return '<div class="md-page la-add-row">' + ctl(act, p === 'gpa' ? tr('Add GPA', '評定平均を追加') : tr('Add class rank', '学年順位を追加'), '', 'secondary') + '</div>';
+            if (!d)
+                return '<article class="fu-record ui-card ua-grade"><header class="ua-head">' + gradeRead(a, p) + ctl(act, editText(), 'aria-label="' + esc(editText() + ' ' + name) + '"', 'link fu-edit') + '</header></article>';
+            const x = d.data;
+            const field = (key, en, ja, opts) => academicField('g', key, tr(en + ':', ja + '：'), x[key] || '', opts);
+            const items = p === 'gpa' ?
+                field('grade', 'GPA on your school report', '通知表の評定平均', { range: [0, 1000, 0], hint: tr('e.g. 4.2', '例：4.2') }) +
+                    field('scale', 'GPA scale', '評定の尺度', { range: [.001, 1000, 0], hint: tr('e.g. 5', '例：5') }) :
+                field('standing', 'Estimated class rank', '学年での順位（目安）', { choices: academicBands });
+            return '<article class="fu-record ui-editor ua-grade" aria-label="' + esc(name) + '"><header class="ua-head"><h3>' + esc(name) + '</h3>' + buttons(d, 'md-' + p + '-save', null) + '</header><div class="ua-fields ua-timing ui-fields">' + items + '</div>' + msg() + '</article>';
+        }
+        function validate(d) {
+            for (const el of root.querySelectorAll('.ui-editor [data-ac-key]')) {
+                if (el.validity?.badInput || (el.dataset.bounds && !academicNumberOK(el.value, el.dataset.bounds.split(',').map(Number)))) {
+                    el.setAttribute('aria-invalid', 'true');
+                    el.focus();
+                    el.reportValidity?.();
+                    return false;
+                }
+            }
+            return !(d.page === 'tests' && !Object.hasOwn(academicExam, d.data.type));
+        }
+        function open(p, i) {
+            if (!leaveIfClean())
+                return;
+            const a = state.academic, old = p === 'tests' ? (i < 0 ? { type: '', status: '' } : a.rows[i]) :
+                p === 'gpa' ? { grade: a.grade ?? '', scale: a.scale ?? '' } : { standing: a.standing ?? '' };
+            if (!old)
+                return;
+            a.uiDraft = { page: p, index: i, original: cp(old), data: cp(old) };
+            draw();
+            const field = p === 'tests' ? (i < 0 ? '#ka-new-type' : '.ua-test.ui-editor [data-ac-key]') : (p === 'gpa' ? '#ka-g-grade' : '#ka-g-standing');
+            focus(field);
+        }
+        function close(d, save) {
+            const a = state.academic;
+            let i = d.index;
+            const newRow = i < 0;
+            if (save) {
+                if (!validate(d))
+                    return;
+                if (d.page === 'tests') {
+                    if (newRow) {
+                        i = a.rows.length;
+                        a.rows.push(cp(d.data));
+                    }
+                    else
+                        a.rows[i] = cp(d.data);
+                }
+                else
+                    Object.assign(a, d.data);
+            }
+            reset();
+            draw();
+            focus(d.page !== 'tests' ? '[data-act="md-' + d.page + '-edit"]' : newRow && !save ? '[data-act="acad-pick"]' : '#ka-toggle-' + i);
+        }
+        myDataContent = function (p) { return p === 'tests' ? testsPage() : p === 'gpa' || p === 'rank' ? gradePage(p) : baseContent(p); };
+        myDataInvalidControl = function (p) { return isPage(p) ? null : baseInvalid(p); };
+        academicAction = function (act, el) {
+            const p = state.page, d = current(), a = state.academic;
+            if (state.location !== 'form' || !isPage(p))
+                return baseAction(act, el);
+            if (act === 'acad-pick' && p === 'tests') {
+                open('tests', -1);
+                return true;
+            }
+            if (act === 'acad-toggle' && p === 'tests') {
+                open('tests', Number(el.dataset.ai));
+                return true;
+            }
+            if (act === 'md-' + p + '-edit' && p !== 'tests') {
+                open(p, -1);
+                return true;
+            }
+            if (d && (act === 'acad-done' || act === 'md-' + p + '-save')) {
+                close(d, true);
+                return true;
+            }
+            if (d && act === 'ua-cancel') {
+                close(d, false);
+                return true;
+            }
+            if (d && d.page === 'tests' && d.index >= 0 && act === 'acad-remove') {
+                const i = d.index;
+                const removed = a.rows.splice(i, 1)[0];
+                a.removed = { index: i, row: removed };
+                reset();
+                draw();
+                focus('[data-act="acad-undo"]');
+                return true;
+            }
+            if (act === 'acad-undo' && a.removed) {
+                if (!leaveIfClean())
+                    return true;
+                const i = Math.min(a.removed.index, a.rows.length);
+                a.rows.splice(i, 0, a.removed.row);
+                a.removed = null;
+                draw();
+                focus('#ka-toggle-' + i);
+                return true;
+            }
+            return baseAction(act, el);
+        };
+        academicEdit = function (el, kind) {
+            const d = current(), k = el.dataset.acKey;
+            if (!d || !k || !el.closest('.ui-editor'))
+                return baseEdit(el, kind);
+            if (el.tagName === 'SELECT' ? kind !== 'change' : kind !== 'input')
+                return true;
+            const alert = select('#ua-message');
+            if (alert)
+                alert.hidden = true;
+            if (k === 'type' && el.dataset.ai === 'new') {
+                if (el.value !== '' && !Object.hasOwn(academicExam, el.value))
+                    return true;
+                const cache = d.typeDrafts ??= {};
+                if (d.data.type)
+                    cache[d.data.type] = cp(d.data);
+                d.data = cache[el.value] ? cp(cache[el.value]) : { type: el.value, status: '' };
+                draw();
+                focus('#ka-new-type');
+                return true;
+            }
+            if (k === 'status') {
+                acChangeStatus(d.data, el.value);
+            }
+            else
+                d.data[k] = el.value.slice(0, el.maxLength > 0 ? el.maxLength : k === 'subject' ? 80 : 90);
+            if (el.dataset.bounds) {
+                const invalid = !academicNumberOK(el.value, el.dataset.bounds.split(',').map(Number));
+                el.setAttribute('aria-invalid', String(invalid));
+                const warn = el.closest('label')?.querySelector('[data-ac-warning]');
+                if (warn)
+                    warn.hidden = !invalid;
+            }
+            if (k === 'status' || k === 'mockKind') {
+                const id = el.id;
+                draw();
+                focus('#' + id);
+            }
+            return true;
+        };
+        move = function (a) {
+            if (current() && ['next', 'back', 'outro-return'].includes(a) && !leaveIfClean())
+                return;
+            return baseMove(a);
+        };
+        root.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing)
+                return;
+            const d = current();
+            if (!d)
+                return;
+            event.preventDefault();
+            close(d, false);
+            persist();
+        });
+    })();
+    (() => {
+        const priorContent = myDataContent, priorAction = planAction, priorEdit = planEdit, priorMove = move, priorRestore = onRestored;
+        const copy = x => JSON.parse(JSON.stringify(x));
+        const clean = x => { const y = copy(x); for (const k of Object.keys(y))
+            if (k.startsWith('mdAward') || k === 'editOpen')
+                delete y[k]; return y; };
+        const draft = () => state.plans.uniformAwardEditor;
+        const withRow = fn => { const d = draft(), p = state.plans, real = p.awards; if (!d)
+            return fn(); const view = real.slice(); view[d.index] = d.row; p.awards = view; try {
+            return fn();
+        }
+        finally {
+            p.awards = real;
+        } };
+        const add = '[data-pl-group="awards"][data-act="pl-add"]';
+        const field = i => '[data-pl-group="awards"][data-pl-index="' + i + '"][data-pl-key="title"]';
+        const edit = i => '[data-pl-index="' + i + '"][data-act="pl-edit-award"]';
+        const report = () => { const warn = root.querySelector('#up-award-warning'); if (warn) {
+            warn.hidden = false;
+            warn.textContent = tr('Save your changes or select Cancel.', '変更を保存するか、キャンセルしてください。');
+            warn.tabIndex = -1;
+            warn.focus();
+        } };
+        function renderFocus(s) { draw(); root.querySelector(s)?.focus(); }
+        function discard() { delete state.plans.uniformAwardEditor; }
+        function create(i, isNew, row) { const source = clean(row); state.plans.uniformAwardEditor = { index: i, isNew, source, row: { ...copy(source), editOpen: true, ...(isNew ? { mdAwardNew: true } : { mdAwardOriginal: {} }) } }; return draft(); }
+        onRestored = function () {
+            const result = priorRestore(), p = state.plans;
+            if (!p || !Array.isArray(p.awards) || draft())
+                return result;
+            const i = p.awards.findIndex(r => r.editOpen && !r.removed && (r.mdAwardNew || r.mdAwardOriginal));
+            if (i >= 0) {
+                const row = p.awards[i], original = row.mdAwardOriginal;
+                const d = create(i, !!row.mdAwardNew, row);
+                if (row.mdAwardNew) {
+                    p.awards.splice(i, 1);
+                    d.index = p.awards.length;
+                    d.source = { title: '', level: '' };
+                }
+                else if (original) {
+                    const base = clean(row);
+                    for (const k of ['title', 'level', 'when', 'reason', 'grades', 'typeKey', 'customTypeLabel', 'details', 'notes'])
+                        delete base[k];
+                    Object.assign(base, original);
+                    p.awards[i] = { ...base, editOpen: false };
+                    d.source = base;
+                }
+            }
+            return result;
+        };
+        myDataContent = function (page) {
+            if (page !== 'awards')
+                return priorContent(page);
+            const t = document.createElement('template');
+            t.innerHTML = withRow(() => priorContent(page));
+            const d = draft();
+            for (const row of t.content.querySelectorAll('.nx-award')) {
+                const input = row.querySelector('[data-pl-key=title]');
+                row.classList.add(input ? 'ui-editor' : 'ui-card');
+                if (input && d) {
+                    const actions = row.querySelector('.md-award-actions');
+                    actions?.classList.add('ui-actions');
+                    row.querySelector('[data-act=pl-save-award]')?.classList.add('ui-save');
+                    if (d.isNew) {
+                        row.querySelector('.pl-entry-remove')?.remove();
+                        const heading = document.createElement('h3');
+                        heading.className = 'upr-new';
+                        heading.textContent = tr('New award', '新しい受賞歴');
+                        row.prepend(heading);
+                    }
+                    const warn = document.createElement('p');
+                    warn.id = 'up-award-warning';
+                    warn.hidden = true;
+                    warn.setAttribute('role', 'alert');
+                    row.append(warn);
+                }
+            }
+            if (d) {
+                t.content.querySelector(add)?.remove();
+                t.content.querySelectorAll('[data-act=pl-edit-award],[data-act=pl-restore]').forEach(e => e.hidden = true);
+            }
+            return t.innerHTML;
+        };
+        planEdit = function (el, kind) { if (el?.dataset?.plGroup !== 'awards' || !draft())
+            return priorEdit(el, kind); const handled = withRow(() => priorEdit(el, kind)); const p = root.querySelector('#up-award-warning'); if (p)
+            p.hidden = true; return handled; };
+        planAction = function (a, el) {
+            if (state.page !== 'awards' || el?.dataset?.plGroup !== 'awards')
+                return priorAction(a, el);
+            const p = state.plans, i = Number(el.dataset.plIndex), d = draft();
+            if (a === 'pl-add' || a === 'pl-edit-award') {
+                if (d)
+                    return true;
+                const fresh = a === 'pl-add', n = fresh ? p.awards.length : i;
+                create(n, fresh, fresh ? { title: '', level: '' } : p.awards[n]);
+                renderFocus(field(n));
+                return true;
+            }
+            if (a === 'pl-md-award-cancel' && d) {
+                discard();
+                renderFocus(d.isNew ? add : edit(i));
+                return true;
+            }
+            if (a === 'pl-save-award' && d) {
+                const name = root.querySelector(field(i)), month = root.querySelector('[data-pl-key=when]');
+                if (!name?.value.trim()) {
+                    d.row.mdAwardEmptyError = true;
+                    renderFocus(field(i));
+                    return true;
+                }
+                if (month && !month.validity.valid) {
+                    month.reportValidity();
+                    return true;
+                }
+                const row = clean(d.row);
+                if (row.typeKey !== 'other')
+                    delete row.customTypeLabel;
+                p.awards[i] = { ...row, editOpen: false };
+                discard();
+                renderFocus(edit(i));
+                return true;
+            }
+            if (a === 'pl-remove' && d) {
+                if (d.isNew)
+                    return true;
+                discard();
+            }
+            if (a === 'pl-restore' && !d) {
+                const result = priorAction(a, el);
+                const row = p.awards[i];
+                if (row) {
+                    row.editOpen = false;
+                    draw();
+                    root.querySelector(edit(i))?.focus();
+                }
+                return result;
+            }
+            return priorAction(a, el);
+        };
+        root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && state.page === 'awards' && draft()) {
+            ev.preventDefault();
+            root.querySelector('[data-act=pl-md-award-cancel]')?.click();
+        } });
+        move = function (a) {
+            const d = draft();
+            if (state.location === 'form' && state.page === 'awards' && d && ['next', 'back', 'outro-return'].includes(a)) {
+                if (JSON.stringify(clean(d.row)) !== JSON.stringify(d.source)) {
+                    report();
+                    return;
+                }
+                discard();
+            }
+            return priorMove(a);
+        };
+    })();
+    (() => {
+        const T = tr, E = esc, clone = x => JSON.parse(JSON.stringify(x)), arr = x => Array.isArray(x) ? x : [], tidy = x => String(x ?? '').normalize('NFKC').trim().toLowerCase(), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        const oldContent = openingContent, oldPlans = planContent, oldAction = openingAction, oldPlanAction = planAction, oldEdit = openingEdit, oldAccept = openingAccept, oldMove = move;
+        const U = () => state.plans.universities, O = () => state.opening, C = () => uniformPlaceCatalog, D = () => state.upDraft;
+        const L = () => ({ geo: T('Application plans', '出願先'), paths: T('Where I plan to apply', '出願先の範囲'), places: T('Countries or regions', '国・地域'), schools: T('Universities on my list', '志望大学'), school: T('University name', '大学名'), program: T('Faculty or program', '学部・プログラム'), programs: T('Faculties or programs', '学部・プログラム'), language: T('Language of study', '履修言語'), interest: T('Interest', '志望状況'), help: T('My question', '相談したいこと'), note: T('Notes about my plans', '進学について伝えておきたいこと'), extra: T('Another question', 'ほかの質問') });
+        const buttons = (a, label, attrs = '', c = 'link') => '<button type="button" class="' + c + '" data-act="up-' + a + '" ' + attrs + '>' + E(label) + '</button>';
+        const disabled = () => D() ? 'disabled' : '', id = (i, j) => 'data-up-i="' + i + '" ' + (j === undefined ? '' : 'data-up-j="' + j + '"'), choice = (list, value) => list.map(([key, en, ja]) => '<option value="' + E(key) + '"' + (key === value ? ' selected' : '') + '>' + E(T(en, ja)) + '</option>').join('');
+        const line = (label, v) => !v ? '' : '<p class="up-line"><strong>' + E(label) + T(':', '：') + '</strong> ' + E(v) + '</p>';
+        const field = (label, control) => '<label class="field"><span>' + E(label) + '</span>' + control + '</label>';
+        const tb = (k, v, h) => '<input data-up-key="' + k + '" value="' + E(v) + '" placeholder="' + E(h) + '">';
+        const area = (v, h) => '<textarea rows="3" data-up-key="text" placeholder="' + E(h) + '">' + E(v) + '</textarea>';
+        const control = (name, list, value) => '<select data-up-key="' + name + '">' + choice(list, value) + '</select>';
+        const ed = (action, label, attrs = '') => buttons(action, T('Edit', '編集'), attrs + ' ' + disabled() + ' aria-label="' + E(T('Edit ', '編集：') + label) + '"');
+        const copen = (label, actions) => '<article class="ui-card up-card"><header class="up-head"><h3>' + E(label) + '</h3>' + actions + '</header>';
+        const ef = (title, inner, rem = false, restoreClear = false) => '<article class="ui-card ui-editor up-card up-editor"><header class="up-head"><h3>' + E(title) + '</h3><div class="ui-actions up-actions">' + buttons('cancel', T('Cancel', 'キャンセル')) + buttons('save', T('Save', '保存'), '', 'link ui-save') + '</div></header><div class="up-grid">' + inner + '</div><p id="up-error" class="up-error" role="alert"' + (D()?.error ? '' : ' hidden') + '>' + E(D()?.error || '') + '</p>' + (rem ? '<div class="up-danger">' + buttons('remove', T('Remove', '削除')) + '</div>' : '') + '</article>';
+        const drawAt = (q) => { draw(); if (q)
+            root.querySelector(q)?.focus(); };
+        const start = (kind, i, j, v) => { state.upDraft = { kind, i, j, base: clone(v), v: clone(v) }; };
+        const finish = (focus) => { delete state.upDraft; drawAt(focus); };
+        const editFocus = '[data-act="up-save"]', first = '.up-editor input:not([type=hidden]),.up-editor select,.up-editor textarea';
+        const geoVals = () => ({ path: O().answers.paths || '', places: [...arr(O().answers.matters)] });
+        const conflict = v => { const { codeFor, placeName } = C(); let out = v.places.filter(k => { let c = codeFor(k); return v.path === 'jp' ? /^iso:[A-Z]{2}$/.test(c) && c !== 'iso:JP' || v.path === 'jp' && ['kr', 'am', 'eu'].includes(c) : v.path === 'intl' && c === 'iso:JP'; }); return out.length ? T('Change where you plan to apply or uncheck ' + out.map(placeName).join(', ') + '.', '出願先の範囲を変更するか、' + out.map(placeName).join('、') + 'のチェックを外してください。') : ''; };
+        const err = (msg, k) => { const d = D(); if (d)
+            d.error = msg; const e = root.querySelector('#up-error'); if (e) {
+            e.textContent = msg;
+            e.hidden = false;
+        } const f = root.querySelector(k || editFocus); if (f) {
+            f.setAttribute('aria-describedby', 'up-error');
+            if (k)
+                f.setAttribute('aria-invalid', 'true');
+            f.focus();
+        } return false; };
+        const refreshErr = () => { if (D())
+            delete D().error; const e = root.querySelector('#up-error'); if (e) {
+            e.textContent = '';
+            e.hidden = true;
+        } root.querySelectorAll('.up-editor [aria-invalid="true"]').forEach(x => x.removeAttribute('aria-invalid')); };
+        function geo() {
+            const l = L(), d = D(), { placeName, samePlace, destinations } = C(), v = d?.kind === 'geo' ? d.v : geoVals();
+            if (d?.kind !== 'geo')
+                return copen(l.geo, ed('geo', l.geo)) + line(l.paths, openingAnswerText('paths', v.path)) + line(l.places, v.places.map(placeName).join(T(', ', '、'))) + (conflict(v) ? '<p class="up-error">' + E(conflict(v)) + '</p>' : '') + '</article>';
+            const keys = ['au', 'ca', 'cn', 'fr', 'de', 'jp', 'nz', 'sg', 'uk', 'us'];
+            v.places.forEach(k => { if (!keys.some(v => samePlace(k, v)))
+                keys.push(k); });
+            keys.sort((a, b) => placeName(a).localeCompare(placeName(b), state.lang));
+            const radios = openingOptions.paths.map(([key, en, ja]) => '<label><input type="radio" name="up-direction" data-up-key="path" value="' + key + '"' + (v.path === key ? ' checked' : '') + '> ' + E(T(en, ja)) + '</label>').join('');
+            const boxes = keys.map(key => '<label><input type="checkbox" data-up-key="place" value="' + E(key) + '"' + (v.places.some(k => samePlace(key, k)) ? ' checked' : '') + '> ' + E(placeName(key)) + '</label>').join('');
+            const opts = destinations.map(([k, en, ja]) => '<option value="' + E(T(en, ja)) + '"></option>').join('');
+            return ef(l.geo, '<fieldset><legend>' + E(l.paths) + '</legend><div class="up-dir">' + radios + '</div></fieldset><fieldset><legend>' + E(l.places) + '</legend><div class="up-places">' + boxes + '</div></fieldset><div class="up-search">' + field(T('Another country or region', 'ほかの国・地域'), '<input list="up-countries" data-up-key="query" value="' + E(d.query || '') + '" placeholder="' + E(T('e.g. Thailand', '例：タイ')) + '"><datalist id="up-countries">' + opts + '</datalist>') + buttons('place', T('Add place', '追加'), '', 'secondary') + '</div>');
+        }
+        function candidates(r) { const hits = h23AliasMatches(r?.source || ''); return hits.length ? h23RankAlias(r.source, hits) : planSchools; }
+        const aliasLabel = r => T('Select university for “' + r.source + '”', '「' + r.source + '」に該当する大学を選択');
+        function schoolSelect(r, value, prompt) {
+            const grouped = candidates(r).map(([key, en, ja, enLoc, jaLoc]) => [key, en + ' · ' + enLoc, ja + '・' + jaLoc]);
+            let old = planSchool(value);
+            if (old && !grouped.some(x => x[0] === value))
+                grouped.push(old);
+            return choice([['', prompt, prompt], ...grouped, ['other', 'Enter a different university', 'ほかの大学名を入力'], ...(r?.source ? [['later', 'Keep “' + r.source + '” for now', '今は「' + r.source + '」のままにする']] : [])], value);
+        }
+        const schoolV = r => ({ school: r?.school || '', custom: r?.custom || '', interest: r?.interest || '' }), progV = r => ({ name: r ? planText(r) : '', lang: r?.language || '' });
+        function schoolEditor(d) {
+            const l = L(), r = U()[d.i], v = d.v, label = r?.source && !r.school ? aliasLabel(r) : l.school;
+            return ef(r ? planSchoolName(r) || l.school : T('New university', '新しい大学'), field(label, '<select data-up-key="school">' + schoolSelect(r, v.school, T('Select a university', '大学を選択')) + '</select>') + (v.school === 'other' ? field(l.school, tb('custom', v.custom, T('e.g. University of Toronto', '例：トロント大学'))) : '') + field(l.interest, control('interest', planInterests, v.interest)), !!r);
+        }
+        const progEditor = d => ef(d.j < 0 ? T('New faculty or program', '新しい学部・プログラム') : L().program, field(L().program, tb('name', d.v.name, T('e.g. Environmental Studies', '例：環境学'))) + field(L().language, control('lang', planLanguages, d.v.lang)), d.j >= 0);
+        function schools() {
+            const l = L(), d = D();
+            const rows = U().map((r, i) => {
+                if (r.removed)
+                    return '';
+                if (d?.kind === 'school' && d.i === i)
+                    return schoolEditor(d);
+                const name = planSchoolName(r) || l.school, unresolved = !r.school || r.school === 'later', a = id(i), record = planSchool(r.school);
+                if (unresolved && r.source)
+                    return copen(name, '') + '<label class="up-alias"><span class="up-sr">' + E(aliasLabel(r)) + '</span><select data-up-key="alias" ' + a + ' ' + disabled() + '>' + schoolSelect(r, '', aliasLabel(r)) + '</select></label></article>';
+                let body = copen(name, ed('school', name, a)) + line(T('Location', '所在地'), record ? T(record[3], record[4]) : '') + line(l.interest, openingAnswerTextPlan(planInterests, r.interest));
+                const progs = planChildren(r);
+                body += '<section class="up-children"><h4>' + E(l.programs) + '</h4>';
+                progs.forEach((p, j) => {
+                    if (p.removed)
+                        return;
+                    if (d?.kind === 'program' && d.i === i && d.j === j) {
+                        body += progEditor(d);
+                        return;
+                    }
+                    body += '<div class="up-child"><div class="up-head"><strong>' + E(planText(p)) + '</strong>' + ed('program', planText(p), id(i, j)) + '</div>' + line(l.language, openingAnswerTextPlan(planLanguages, p.language)) + '</div>';
+                });
+                if (d?.kind === 'program' && d.i === i && d.j < 0)
+                    body += progEditor(d);
+                else
+                    body += buttons('program', T('Add program', '学部・プログラムを追加'), id(i, -1) + ' ' + disabled(), 'secondary');
+                return body + '</section></article>';
+            }).join('');
+            return '<section class="up-schools"><h2>' + E(l.schools) + '</h2>' + rows + (d?.kind === 'school' && d.i < 0 ? schoolEditor(d) : buttons('school', T('Add university', '大学を追加'), id(-1) + ' ' + disabled(), 'secondary')) + '</section>' + undoBox();
+        }
+        function openingAnswerTextPlan(list, key) { if (!key)
+            return ''; const opt = list.find(x => x[0] === key); return opt ? T(opt[1], opt[2]) : String(key); }
+        const extras = () => arr(O().additionalQuestions), getText = (k, i) => k === 'help' ? O().answers.help || '' : k === 'note' ? O().note || '' : extras()[i] || '';
+        function counselors() {
+            const l = L(), d = D();
+            const block = (k, i = -1) => {
+                const value = getText(k, i), title = l[k], attrs = 'data-up-kind="' + k + '" ' + id(i);
+                const active = d?.kind === k && d.i === i;
+                const label = k === 'help' ? T('Add a question', '質問を書く') : k === 'note' ? T('Add a note about my plans', '進学予定について書く') : T('Add another question', '質問を追加');
+                const toggle = (checked) => '<label class="up-prompt"><input type="checkbox" data-up-key="newtext" ' + attrs + ' ' + (checked ? 'checked' : disabled()) + '> ' + E(label) + '</label>';
+                if (active) {
+                    return (!value ? toggle(true) : '') + ef(title, '<label class="field"><span class="up-sr">' + E(title) + '</span>' + area(d.v.text, k === 'note' ? T('e.g. I plan to visit campuses during spring break.', '例：春休みに大学のキャンパスを見学する予定です。') : T('e.g. How can I compare biology programs?', '例：生物学のプログラムをどう比較したらよいですか？')) + '</label>');
+                }
+                if (value)
+                    return copen(title, ed('text', title, attrs)) + '<p class="up-answer">' + E(value) + '</p></article>';
+                return toggle(false);
+            };
+            return block('help') + block('note') + extras().map((x, i) => x ? block('extra', i) : '').join('') + (getText('help', -1) ? block('extra') : '');
+        }
+        function undoBox() { const u = state.upUndo; if (!u)
+            return ''; return '<p class="up-undo">' + E(u.kind === 'school' ? T('University removed.', '大学を削除しました。') : T('Program removed.', '学部・プログラムを削除しました。')) + ' ' + buttons('undo', T('Undo', '元に戻す'), disabled()) + '</p>'; }
+        function cleanLegacyGeo() { ['matters', 'paths'].forEach(k => delete O().drafts[k]); }
+        function migrate() {
+            if (D() || !O()?.drafts)
+                return;
+            const draft = O().drafts;
+            if (state.page === 'universities' && ('paths' in draft || 'matters' in draft)) {
+                start('geo', -1, -1, geoVals());
+                if ('paths' in draft)
+                    D().v.path = draft.paths;
+                if (Array.isArray(draft.matters))
+                    D().v.places = [...draft.matters];
+                cleanLegacyGeo();
+            }
+            if (state.page === 'counselor') {
+                const k = ['help', 'note'].find(k => k in draft);
+                if (k) {
+                    start(k, -1, -1, { text: getText(k, -1) });
+                    D().v.text = String(draft[k] ?? '');
+                    delete draft[k];
+                }
+            }
+        }
+        const isPlanPage = () => state.location === 'form' && ['universities', 'counselor'].includes(state.page);
+        function focusAfter(d) { if (d.kind === 'geo')
+            return '[data-act="up-geo"]'; if (d.kind === 'school')
+            return '[data-act="up-school"][data-up-i="' + d.i + '"],[data-up-key="alias"][data-up-i="' + d.i + '"]'; if (d.kind === 'program')
+            return '[data-act="up-program"][data-up-i="' + d.i + '"][data-up-j="' + d.j + '"]'; return '[data-up-kind="' + d.kind + '"][data-up-i="' + d.i + '"]'; }
+        const cancel = () => { const d = D(); if (d)
+            finish(focusAfter(d)); };
+        function save() {
+            const d = D();
+            if (!d)
+                return;
+            const v = d.v;
+            if (d.kind === 'geo') {
+                if ((d.query || '').trim())
+                    return err(T('Add this place or clear the search field.', 'この国・地域を追加するか、入力欄を空にしてください。'), '[data-up-key="query"]');
+                const bad = conflict(v);
+                if (bad)
+                    return err(bad, '[name="up-direction"]:checked');
+                O().answers.paths = v.path;
+                O().answers.matters = [...v.places];
+                cleanLegacyGeo();
+            }
+            else if (d.kind === 'school') {
+                if (!v.school || v.school === 'other' && !v.custom.trim())
+                    return err(T('Choose a university or enter its name.', '大学を選ぶか、大学名を入力してください。'), v.school === 'other' ? '[data-up-key="custom"]' : '[data-up-key="school"]');
+                const wanted = planSchool(v.school), names = wanted ? wanted.slice(1, 3).map(tidy) : [tidy(v.custom)];
+                if (v.school !== 'later' && U().some((x, i) => i !== d.i && !x.removed && (x.school === v.school && wanted || [planSchool(x.school)?.[1], planSchool(x.school)?.[2], x.school === 'other' ? x.custom : ''].filter(Boolean).some(n => names.includes(tidy(n))))))
+                    return err(T('This university is already on your list.', 'この大学はすでに登録されています。'), '[data-up-key="school"]');
+                let r = U()[d.i];
+                if (!r) {
+                    r = { programs: {} };
+                    d.i = U().push(r) - 1;
+                }
+                r.programs ??= {};
+                if (r.school === 'other' && !r.rvCustomBuckets && r.custom) {
+                    const old = 'other:' + tidy(r.custom).replace(/[\s.・]/gu, '');
+                    if (!r.programs[old] && r.programs.other) {
+                        r.programs[old] = r.programs.other;
+                        delete r.programs.other;
+                    }
+                }
+                r.school = v.school;
+                r.interest = v.interest;
+                if (v.school === 'other') {
+                    r.custom = v.custom.trim();
+                    r.rvCustomBuckets = true;
+                }
+                delete r.rvPick;
+                delete r.rvCustomDraft;
+                delete r.editOpen;
+            }
+            else if (d.kind === 'program') {
+                if (!v.name.trim())
+                    return err(T('Enter a faculty or program name.', '学部やプログラムの名前を入力してください。'), '[data-up-key="name"]');
+                const r = U()[d.i], key = planChildKey(r);
+                r.programs ??= {};
+                const rows = r.programs[key] ??= [];
+                if (d.j < 0)
+                    d.j = rows.push({ title: v.name.trim(), language: v.lang }) - 1;
+                else {
+                    const p = rows[d.j];
+                    if (v.name.trim() !== d.base.name)
+                        p.title = v.name.trim();
+                    p.language = v.lang;
+                    delete p.editOpen;
+                }
+            }
+            else if (d.kind === 'help')
+                O().answers.help = v.text.trim();
+            else if (d.kind === 'note')
+                O().note = v.text.trim();
+            else {
+                const qs = O().additionalQuestions ??= [];
+                if (d.i < 0 && v.text.trim())
+                    d.i = qs.push(v.text.trim()) - 1;
+                else if (d.i >= 0)
+                    qs[d.i] = v.text.trim();
+            }
+            finish(focusAfter(d));
+        }
+        function gate() { const d = D(); if (!d)
+            return true; if (d.kind === 'geo' && conflict(d.v)) {
+            err(conflict(d.v), '[name="up-direction"]:checked');
+            return false;
+        } if (!same(d.base, d.v) || (d.query || '').trim()) {
+            err(T('Save your changes or choose Cancel to continue.', '続けるには保存またはキャンセルを選んでください。'));
+            return false;
+        } delete state.upDraft; return true; }
+        function validGeo() { const bad = conflict(geoVals()); if (!bad)
+            return true; start('geo', -1, -1, geoVals()); D().error = bad; drawAt('[name="up-direction"]:checked'); err(bad, '[name="up-direction"]:checked'); return false; }
+        openingContent = function (p) { if (isPlanPage())
+            migrate(); return p === 'destinations' ? geo() : p === 'counselor' ? counselors() : oldContent(p); };
+        planContent = function (p) { return p === 'universities' ? schools() : oldPlans(p); };
+        openingAccept = function (p) { if (p === 'destinations' || p === 'counselor')
+            return gate() && (p !== 'destinations' || validGeo()); return oldAccept(p); };
+        planAction = function (a, el) { if (state.page === 'universities' && ['next', 'outro-return'].includes(a))
+            return false; return oldPlanAction(a, el); };
+        move = function (a) { if (isPlanPage() && ['next', 'back', 'outro-return'].includes(a) && !gate()) {
+            persist();
+            return;
+        } return oldMove(a); };
+        function textStart(k, i) { start(k, i, -1, { text: getText(k, i) }); drawAt(first); }
+        openingAction = function (a, el) {
+            if (!a.startsWith('up-'))
+                return oldAction(a, el);
+            const i = Number(el.dataset.upI), j = Number(el.dataset.upJ), d = D(), r = U()[i];
+            const act = a.slice(3);
+            if (act === 'cancel') {
+                cancel();
+                return true;
+            }
+            if (act === 'save') {
+                save();
+                return true;
+            }
+            if (act === 'place' && d?.kind === 'geo') {
+                const val = (d.query || '').trim();
+                if (!val)
+                    return true;
+                const { placeCode, samePlace } = C(), key = placeCode(val);
+                if (!d.v.places.some(k => samePlace(k, key)))
+                    d.v.places.push(key);
+                d.query = '';
+                delete d.error;
+                drawAt('[data-up-key="query"]');
+                return true;
+            }
+            if (act === 'remove' && d && d.i >= 0) {
+                if (d.kind === 'school')
+                    U()[d.i].removed = true;
+                else if (d.kind === 'program' && d.j >= 0)
+                    planChildren(U()[d.i])[d.j].removed = true;
+                else
+                    return true;
+                state.upUndo = { kind: d.kind, i: d.i, j: d.j, key: d.kind === 'program' ? planChildKey(U()[d.i]) : '' };
+                finish('[data-act="up-undo"]');
+                return true;
+            }
+            if (d)
+                return true;
+            if (act === 'undo') {
+                const u = state.upUndo;
+                if (u) {
+                    const r = U()[u.i], p = u.kind === 'school' ? r : r?.programs?.[u.key]?.[u.j];
+                    if (p)
+                        p.removed = false;
+                    delete state.upUndo;
+                    drawAt(focusAfter(u));
+                }
+                return true;
+            }
+            if (act === 'geo')
+                start('geo', -1, -1, geoVals());
+            if (act === 'school')
+                start('school', i, -1, schoolV(r));
+            if (act === 'program')
+                start('program', i, j, progV(planChildren(r)[j]));
+            if (act === 'text') {
+                textStart(el.dataset.upKind, i);
+                return true;
+            }
+            drawAt(first);
+            return true;
+        };
+        openingEdit = function (el, ev) {
+            const k = el?.dataset?.upKey;
+            if (!k)
+                return oldEdit(el, ev);
+            const val = el.value, i = Number(el.dataset.upI);
+            if (k === 'newtext' || k === 'alias') {
+                if (ev === 'change' && k === 'newtext' && D() && !el.checked) {
+                    if (same(D().base, D().v))
+                        cancel();
+                    else {
+                        el.checked = true;
+                        err(T('Save your changes or choose Cancel.', '保存またはキャンセルを選んでください。'));
+                    }
+                    return true;
+                }
+                if (ev === 'change' && !D()) {
+                    if (k === 'newtext')
+                        textStart(el.dataset.upKind, i);
+                    else if (val) {
+                        start('school', i, -1, schoolV(U()[i]));
+                        D().v.school = val;
+                        drawAt(val === 'other' ? '[data-up-key="custom"]' : editFocus);
+                    }
+                }
+                return true;
+            }
+            const d = D();
+            if (!d)
+                return true;
+            if (k === 'path' || k === 'place') {
+                if (ev !== 'change')
+                    return true;
+                if (k === 'path')
+                    d.v.path = val;
+                else {
+                    d.v.places = d.v.places.filter(x => !C().samePlace(x, val));
+                    if (el.checked)
+                        d.v.places.push(val);
+                }
+                refreshErr();
+                const m = conflict(d.v);
+                if (m) {
+                    d.error = m;
+                    const out = root.querySelector('#up-error');
+                    if (out) {
+                        out.hidden = false;
+                        out.textContent = m;
+                    }
+                    const radio = root.querySelector('[name="up-direction"]:checked');
+                    if (radio) {
+                        radio.setAttribute('aria-invalid', 'true');
+                        radio.setAttribute('aria-describedby', 'up-error');
+                    }
+                }
+                return true;
+            }
+            if (k === 'school') {
+                if (ev === 'change') {
+                    d.v.school = val;
+                    delete d.error;
+                    drawAt(val === 'other' ? '[data-up-key="custom"]' : '[data-up-key="school"]');
+                }
+                return true;
+            }
+            if (k === 'query')
+                d.query = val;
+            else if (Object.hasOwn(d.v, k))
+                d.v[k] = val;
+            refreshErr();
+            return true;
+        };
+        root.addEventListener('keydown', e => { if (isPlanPage() && D() && e.key === 'Escape') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            cancel();
+            persist();
+        }
+        else if (e.key === 'Enter' && e.target?.dataset?.upKey === 'query') {
+            e.preventDefault();
+            root.querySelector('[data-act="up-place"]')?.click();
+        } }, true);
     })();
     state = freshState();
     window.addEventListener('h23:activities-ready', () => { if (state.location === 'form' && state.page === 'activities')
