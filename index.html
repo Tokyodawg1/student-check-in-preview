@@ -5691,10 +5691,14 @@
                     delete p.editOpen;
                 }
             }
-            else if (d.kind === 'help')
-                O().answers.help = v.text.trim();
-            else if (d.kind === 'note')
-                O().note = v.text.trim();
+            else if (d.kind === 'help') {
+                if (v.text !== d.base.text)
+                    O().answers.help = v.text.trim();
+            }
+            else if (d.kind === 'note') {
+                if (v.text !== d.base.text)
+                    O().note = v.text.trim();
+            }
             else {
                 const qs = O().additionalQuestions ??= [];
                 if (d.i < 0 && v.text.trim())
