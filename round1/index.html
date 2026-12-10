@@ -921,7 +921,7 @@
         awards: ['Awards', '受賞歴'],
         universities: ['My Universities', '気になる大学'],
         destinations: ['Where you might apply', '進学先として考えている場所'],
-        counselor: ['One last question', '最後の質問'],
+        counselor: ['Before you meet your counselor', 'カウンセラーと話す前に'],
         review: ['Review your answers', '回答を確認'],
         done: ['Thank you!', 'ありがとうございました']
     };
@@ -993,11 +993,6 @@
         if (!o || Array.isArray(o.helpLog))
             return;
         o.helpLog = [];
-        const t = String(o.answers?.help ?? '').trim();
-        if (t && !state.submittedAt && t === String(openingOriginal.help ?? '').trim()) {
-            o.helpLog.push({ text: t, at: '' });
-            o.answers.help = '';
-        }
     }
     function beginNewPass() {
         helpLogReady();
@@ -1104,7 +1099,7 @@
         by('time').textContent = estimatedTime();
         let title = txt(loc === 'form' ? state.page : loc), body = '', nav = '';
         if (loc === 'welcome') {
-            const outline = [tr('Your name and interests', '呼んでほしい名前・好きなこと'), tr('Tests, GPA, class rank estimate · Activities, awards', '試験・評定平均・学年での順位（目安）／ 活動・受賞歴'), tr('Places, programs and what you’d like help with next', '国や地域・大学と専攻・次に相談したいこと')];
+            const outline = [tr('Your name and interests', '呼んでほしい名前・好きなこと'), tr('Tests, GPA, class rank estimate · Activities, awards', '試験・評定平均・学年での順位（目安）／ 活動・受賞歴'), tr('Places, programs and what you’d like help with first', '国や地域・大学と専攻・最初に相談したいこと')];
             body = '<ol class="welcome-steps">' + sectionLabels.map((_, k) => '<li><span aria-hidden="true">' + (k + 1) + '</span><div>' + esc(section(k)) + (outline[k] ? '<small>' + esc(outline[k]) + '</small>' : '') + '</div></li>').join('') + '</ol>';
             if (state.returningWelcome) {
                 body = '<p class="oc-return-status">' + esc(tr('Your answers are saved in this browser.', 'このブラウザーに回答が保存されています。')) + '</p>' + body;
@@ -1338,7 +1333,7 @@
     const openingTitles = {
         paths: ['Where are you thinking of applying?', '国内と海外、どちらの大学を考えていますか？'],
         matters: ['Which countries are you considering?', 'どの国の大学が気になっていますか？'],
-        help: ['What would you like help with next?', '次にどんなことを手伝ってほしいですか？'],
+        help: ['What would you like help with first?', '最初にどんなことを手伝ってほしいですか？'],
         note: ['What else would you like your teachers or counselors to know about your university plans?', '大学進学について、ほかに先生やカウンセラーに伝えておきたいことはありますか？']
     };
     const openingAnswerKeys = ['help', 'paths', 'matters'];
@@ -3819,7 +3814,7 @@
         const t = (a, b) => tr(a, b), norm = v => String(v || '').normalize('NFKC').trim().toLocaleLowerCase(), fields = { destinations: ['paths', 'matters'], counselor: ['help', 'note'] };
         const lbl = k => ({
             paths: t('Where are you thinking of applying?', '国内と海外、どちらの大学を考えていますか？'), matters: t('Which countries or regions?', 'どの国・地域ですか？'),
-            help: t('What would you like help with next?', '次にどんなことを手伝ってほしいですか？'), note: t('A note about your university plans', '進学について伝えたいこと')
+            help: t('What would you like help with first?', '最初にどんなことを手伝ってほしいですか？'), note: t('A note about your university plans', '進学について伝えたいこと')
         })[k];
         const iso = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
         const names = ['en', 'ja'].map(lang => new Intl.DisplayNames([lang], { type: 'region' }));
@@ -5053,9 +5048,7 @@
             }
             return [item(name, fields)];
         });
-        const helpLog = rows(o.helpLog).filter(x => x && text(x.text)).reverse();
-        const counseling = answers([[tr('What would you like help with next?', '次にどんなことを手伝ってほしいですか？'), text(o.answers.help) || (helpLog.length ? tr('Skipped', 'スキップ') : '')],
-            ...helpLog.map(x => [tr('Earlier answer', '以前の回答') + ' · ' + helpDate(x.at), x.text]),
+        const counseling = answers([[tr('What would you like help with first?', '最初にどんなことを手伝ってほしいですか？'), o.answers.help],
             [tr('Notes about my plans', '進学について伝えておきたいこと'), o.note], ...rows(o.additionalQuestions).filter(v => typeof v === 'string' && v.trim()).map(v => [tr('Another question', 'ほかの質問'), v])]);
         return [
             { title: section(0), units: [unit('intro', txt('intro'), about)] },
@@ -5690,7 +5683,7 @@
         const T = tr, E = esc, clone = x => JSON.parse(JSON.stringify(x)), arr = x => Array.isArray(x) ? x : [], tidy = x => String(x ?? '').normalize('NFKC').trim().toLowerCase(), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
         const oldContent = openingContent, oldPlans = planContent, oldAction = openingAction, oldPlanAction = planAction, oldEdit = openingEdit, oldAccept = openingAccept, oldMove = move;
         const U = () => state.plans.universities, O = () => state.opening, C = () => uniformPlaceCatalog, D = () => state.upDraft;
-        const L = () => ({ geo: T('Application plans', '出願先'), paths: T('Where are you thinking of applying?', '国内と海外、どちらの大学を考えていますか？'), places: T('Which countries or regions? (optional)', 'どの国・地域ですか？（任意）'), schools: T('Universities on my list', '志望大学'), school: T('University name', '大学名'), program: T('Faculty or program', '学部・プログラム'), programs: T('Faculties or programs', '学部・プログラム'), language: T('Language of study', '履修言語'), interest: T('Status', '志望状況'), help: T('What would you like help with next?', '次にどんなことを手伝ってほしいですか？'), note: T('Notes about my plans', '進学について伝えておきたいこと'), extra: T('Another question', 'ほかの質問') });
+        const L = () => ({ geo: T('Application plans', '出願先'), paths: T('Where are you thinking of applying?', '国内と海外、どちらの大学を考えていますか？'), places: T('Which countries or regions? (optional)', 'どの国・地域ですか？（任意）'), schools: T('Universities on my list', '志望大学'), school: T('University name', '大学名'), program: T('Faculty or program', '学部・プログラム'), programs: T('Faculties or programs', '学部・プログラム'), language: T('Language of study', '履修言語'), interest: T('Status', '志望状況'), help: T('What would you like help with first?', '最初にどんなことを手伝ってほしいですか？'), note: T('Notes about my plans', '進学について伝えておきたいこと'), extra: T('Another question', 'ほかの質問') });
         const buttons = (a, label, attrs = '', c = 'link') => '<button type="button" class="' + c + '" data-act="up-' + a + '" ' + attrs + '>' + E(label) + '</button>';
         const disabled = () => D() ? 'disabled' : '', id = (i, j) => 'data-up-i="' + i + '" ' + (j === undefined ? '' : 'data-up-j="' + j + '"'), choice = (list, value) => list.map(([key, en, ja]) => '<option value="' + E(key) + '"' + (key === value ? ' selected' : '') + '>' + E(T(en, ja)) + '</option>').join('');
         const line = (label, v) => !v ? '' : '<p class="up-line"><strong>' + E(label) + (/[?？]$/.test(label) ? '' : T(':', '：')) + '</strong> ' + E(v) + '</p>';
@@ -5787,11 +5780,8 @@
                 return value ? copen(title, ed('text', title, attrs)) + '<p class="up-answer">' + E(value) + '</p></article>' : '';
             };
             const help = d?.kind === 'help' ? saved('help') :
-                '<label class="field up-first-help"><span>' + E(l.help) + ' <small>' + E(T('(optional)', '（任意）')) + '</small></span><small class="r1-audience">' + E(T('Your counselor and teachers will read this.', 'カウンセラーと先生が読みます。')) + '</small><textarea rows="3" data-up-key="helpdirect" placeholder="' + E(T('e.g. I’m not sure where to start', '例：何から始めればいいかわからない')) + '">' + E(getText('help', -1)) + '</textarea></label>';
-            const log = arr(O().helpLog).filter(x => x && String(x.text ?? '').trim()).reverse();
-            const earlier = log.length ? '<section class="r1-help-log"><h2>' + E(T('Your earlier answers', 'これまでの回答')) + '</h2><ul>' +
-                log.map(x => '<li><small>' + E(helpDate(x.at)) + '</small><p>' + E(String(x.text)) + '</p></li>').join('') + '</ul></section>' : '';
-            return help + earlier + saved('note') + extras().map((x, i) => x ? saved('extra', i) : '').join('');
+                '<label class="field up-first-help"><span>' + E(l.help) + ' <small>' + E(T('(optional)', '（任意）')) + '</small></span><textarea rows="3" data-up-key="helpdirect" placeholder="' + E(T('e.g. I’m not sure where to start', '例：何から始めればいいかわからない')) + '">' + E(getText('help', -1)) + '</textarea></label>';
+            return help + saved('note') + extras().map((x, i) => x ? saved('extra', i) : '').join('');
         }
         function undoBox() { const u = state.upUndo; if (!u)
             return ''; return '<p class="up-undo">' + E(u.kind === 'school' ? T('University removed.', '大学を削除しました。') : T('Program removed.', '学部・プログラムを削除しました。')) + ' ' + buttons('undo', T('Undo', '元に戻す'), disabled()) + '</p>'; }
