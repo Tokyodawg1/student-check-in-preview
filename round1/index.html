@@ -1602,7 +1602,8 @@
     // Choosing one stores its official Japanese name in `name` and its kind in `mockKind`, as before.
     const acMockExams = [
         ['kawai-common', 'Kawaijuku Zento Common Test Mock', '河合塾 全統共通テスト模試', 'common'],
-        ['sundai-benesse-common', 'Sundai–Benesse Common Test Mock', '駿台・ベネッセ 大学入学共通テスト模試', 'common'],
+        // The short name fits a phone screen; the full name still matches records saved under it.
+        ['sundai-benesse-common', 'Sundai–Benesse Common Test Mock', '駿台・ベネッセ 共通テスト模試', 'common', '駿台・ベネッセ 大学入学共通テスト模試'],
         ['toshin-common', 'Toshin Common Test Mock', '東進 共通テスト本番レベル模試', 'common'],
         ['kawai-written', 'Kawaijuku Zento Written Mock', '河合塾 全統記述模試', 'written'],
         ['sundai-benesse-written', 'Sundai–Benesse Written Mock', '駿台・ベネッセ 記述模試', 'written'],
@@ -1610,7 +1611,7 @@
         ['shinken', 'Benesse Shinken Mock', 'ベネッセ 進研模試', 'written']
     ];
     const acMockChoices = () => [['', 'Select', '選択'], ...acMockExams.map(x => [x[0], x[2], x[2]]), ['other', 'Other', 'その他']];
-    const acMockId = r => r.mockExam || acMockExams.find(x => x[2] === r.name || x[1] === r.name)?.[0] || (String(r.name || '').trim() || r.mockKind ? 'other' : '');
+    const acMockId = r => r.mockExam || acMockExams.find(x => x[2] === r.name || x[1] === r.name || x[4] === r.name)?.[0] || (String(r.name || '').trim() || r.mockKind ? 'other' : '');
     const acMockKind = r => acMockExams.find(x => x[0] === acMockId(r))?.[3] || r.mockKind || '';
     const acMockLabel = r => { const x = acMockExams.find(e => e[0] === acMockId(r)); return x ? x[2] : r.name || ''; };
     function acSetMock(r, v) {
