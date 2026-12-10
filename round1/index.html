@@ -49,7 +49,7 @@
 
 
 
-<style>#public-preview-note{box-sizing:border-box;max-width:52rem;margin:.35rem auto;padding:.4rem .8rem;color:#203742;background:#eaf3f4;border-radius:.35rem;font:14px/1.4 system-ui,sans-serif}html[lang=ja] #public-preview-note [lang=en],html:not([lang=ja]) #public-preview-note [lang=ja]{display:none}@media print{#public-preview-note{display:none!important}}</style></head><body><aside id="public-preview-note"><span lang="en">Fictional preview · Use made-up answers only. Changes stay in this browser.</span><span lang="ja">架空の生徒のプレビューです。実際の個人情報は入力しないでください。変更はこのブラウザーに保存されます。</span></aside><section id="ksk-return-checkin" aria-label="Demo School student check-in">
+<style>#public-preview-note{box-sizing:border-box;max-width:52rem;margin:.35rem auto;padding:.4rem .8rem;color:#203742;background:#eaf3f4;border-radius:.35rem;font:14px/1.4 system-ui,sans-serif}html[lang=ja] #public-preview-note [lang=en],html:not([lang=ja]) #public-preview-note [lang=ja]{display:none}@media print{#public-preview-note{display:none!important}}</style></head><body><aside id="public-preview-note"><span lang="en">Fictional preview · Use made-up answers only.</span><span lang="ja">架空の生徒のプレビューです。実際の個人情報は入力しないでください。</span></aside><section id="ksk-return-checkin" aria-label="Demo School student check-in">
   <header class="topline">
     <div class="brand"><span class="brandmark" aria-hidden="true">✎</span><span>Demo School <span class="brand-sub" id="kw-brand-sub">Student check-in</span></span></div>
     <button class="language" data-act="language" type="button">日本語</button>
@@ -1102,7 +1102,7 @@
             const outline = [tr('Your name and interests', '呼んでほしい名前・好きなこと'), tr('Tests, GPA, class rank estimate · Activities, awards', '試験・評定平均・学年での順位（目安）／ 活動・受賞歴'), tr('Places, programs and what you’d like help with first', '国や地域・大学と専攻・最初に相談したいこと')];
             body = '<ol class="welcome-steps">' + sectionLabels.map((_, k) => '<li><span aria-hidden="true">' + (k + 1) + '</span><div>' + esc(section(k)) + (outline[k] ? '<small>' + esc(outline[k]) + '</small>' : '') + '</div></li>').join('') + '</ol>';
             if (state.returningWelcome) {
-                body = '<p class="oc-return-status">' + esc(tr('Your answers are saved in this browser.', 'このブラウザーに回答が保存されています。')) + '</p>' + body;
+                body = '<p class="oc-return-status">' + esc(tr('Your answers have been saved.', '回答を保存しました。')) + '</p>' + body;
                 nav = btn('start', tr('Review each section', '項目ごとに見直す'), 'primary') + btn('see', tr('See all my answers', '回答を一覧で見る'), 'secondary');
             }
             else
@@ -5086,7 +5086,7 @@
         return new Intl.DateTimeFormat(state.lang === 'ja' ? 'ja-JP' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tokyo' }).format(new Date(stamp)) + ' JST';
     }
     function outroReceipt() {
-        const text = state.receiptStore === 'host' ? tr('Your answers are saved.', '回答を保存しました。') : tr('Your answers are saved in this browser.', 'このブラウザーに回答を保存しました。');
+        const text = tr('Your answers have been saved.', '回答を保存しました。');
         return '<div class="oc-receipt"><p>' + esc(text) + '</p><p>' + esc(tr('You can close this tab.', 'このタブは閉じてかまいません。')) + '</p></div>';
     }
     async function outroFinish() {
