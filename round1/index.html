@@ -1060,15 +1060,6 @@
             root.querySelector('footer').hidden = true;
         }
     }
-    function estimatedTime() {
-        if (state.location === 'done')
-            return '';
-        const weights = [85, 65, 20, 10, 65, 30, 125, 25];
-        const remaining = 25 + weights.reduce((a, v, i) => a + (state.visited[i] ? 0 : v), 0);
-        const high = Math.ceil(remaining / 60), low = Math.max(1, Math.round(high * .75));
-        const range = low === high ? String(high) : low + '–' + high;
-        return state.location === 'welcome' ? tr('About ' + range + ' min', '約' + range + '分') : tr('About ' + range + ' min left', '残り約' + range + '分');
-    }
     function summary(i) {
         if (i === 0)
             return openingSummary(0);
@@ -1096,7 +1087,7 @@
         by('step').parentElement.hidden = loc === 'welcome';
         by('track').hidden = loc === 'welcome';
         by('step').textContent = loc === 'form' ? tr('Section ' + (g + 1) + ' of ' + sectionLabels.length, 'セクション ' + (g + 1) + ' / ' + sectionLabels.length) + (g === 1 ? ' · ' + section(g) : '') : loc === 'done' ? tr('Check-in complete', '確認完了') : loc === 'review' ? tr('Final review', '最終確認') : tr('Your check-in', '進路チェックイン');
-        by('time').textContent = estimatedTime();
+        by('time').hidden = true;
         let title = txt(loc === 'form' ? state.page : loc), body = '', nav = '';
         if (loc === 'welcome') {
             const outline = [tr('Your name and interests', '呼んでほしい名前・好きなこと'), tr('Tests, GPA, class rank estimate · Activities, awards', '試験・評定平均・学年での順位（目安）／ 活動・受賞歴'), tr('Places, programs and what you’d like help with first', '国や地域・大学と専攻・最初に相談したいこと')];
@@ -1106,7 +1097,7 @@
                 nav = btn('start', tr('Review each section', '項目ごとに見直す'), 'primary') + btn('see', tr('See all my answers', '回答を一覧で見る'), 'secondary');
             }
             else
-                nav = btn('start', tr('Start', 'はじめる'), 'primary') + '<small class="welcome-time">' + esc(estimatedTime()) + '</small>';
+                nav = btn('start', tr('Start', 'はじめる'), 'primary');
         }
         else if (loc === 'form') {
             body = dataPages.includes(state.page) ? myDataContent(state.page) : state.page === 'universities' ? openingContent('destinations') + planContent('universities') : openingContent(state.page);
@@ -1511,7 +1502,7 @@
     };
     const academicWords = {
         reading: ['Reading', 'リーディング'], listening: ['Listening', 'リスニング'], speaking: ['Speaking', 'スピーキング'], writing: ['Writing', 'ライティング'],
-        english: ['English', '英語'], rw: ['Reading and Writing', '読解・文法'], math: ['Math', '数学'], science: ['Science (if taken)', '理科（受験した場合）']
+        english: ['English', '英語'], rw: ['Reading and Writing', '読解・文法'], math: ['Math', '数学'], science: ['Science', '理科']
     };
     const academicBands = [['', 'Select', '選択'], ['1-10', 'Top 10%', '上位1〜10％'], ['11-25', 'Top 11–25%', '上位11〜25％'],
         ['26-50', 'Top 26–50%', '上位26〜50％'], ['51-100', 'Lower half', '下位半分'], ['unknown', 'I don’t know', 'わからない']];
@@ -1522,19 +1513,19 @@
     const apTitle = r => apKnown(r.subject) ? apName(r.subject) : 'AP';
     // Round 1 AP order. Leads from the school guide (International Course, 2026 timetable); the school still has to
     // confirm cohort/track, required vs choice status and the exam mapping for "Mechanics", "Electricity & Magnetism"
-    // and "World History". The year is the usual teaching year, not the year a student must sit the exam.
+    // and "World History". The school's courses come first, with no headings and no school years on screen; the
+    // years stay here for the school's confirmation.
     const apSchoolCourses = [['Precalculus', 'H1'], ['Calculus AB', 'H2'], ['Physics C: Mechanics', 'H2'], ['Chemistry', 'H2'],
         ['World History: Modern', 'H2–H3'], ['Comparative Government and Politics', 'H2'], ['Microeconomics', 'H2'],
         ['Calculus BC', 'H3'], ['Statistics', 'H3'], ['Physics C: Electricity and Magnetism', 'H3'], ['Biology', 'H3'], ['Macroeconomics', 'H3']];
     const apChoices = s => {
         const hit = apKnown(s), val = en => hit?.[0] === en ? s : en, ja = en => apSubjects.find(x => x[0] === en)[1];
-        const school = apSchoolCourses.map(([en, year]) => [val(en), 'AP ' + en + ' · ' + year, 'AP ' + ja(en) + '・' + year]);
+        const school = apSchoolCourses.map(([en]) => [val(en), 'AP ' + en, 'AP ' + ja(en)]);
         const others = apSubjects.filter(([en]) => !apSchoolCourses.some(c => c[0] === en)).map(([en, j]) => [val(en), 'AP ' + en, 'AP ' + j])
             .sort((a, b) => tr(a[1], a[2]).localeCompare(tr(b[1], b[2]), state.lang));
         return [['', 'Select', '選択'],
             ...(s && !hit ? [[s, apName(s), apName(s)]] : []),
-            { group: ['Taught at your school', '学校で学ぶAP科目'], items: school },
-            { group: ['Other AP exams', 'そのほかのAP試験'], items: others }];
+            ...school, ...others];
     };
     const acNoStatus = () => tr('Not chosen yet', '未選択');
     const acStatus = r => { const st = academicStates.find(x => x[0] === r.status && x[0]); return st ? tr(st[1], st[2]) : acNoStatus(); };
@@ -1618,10 +1609,10 @@
         ['sundai-national', 'Sundai National Mock', '駿台全国模試', 'written'],
         ['shinken', 'Benesse Shinken Mock', 'ベネッセ 進研模試', 'written']
     ];
-    const acMockChoices = () => [['', 'Select', '選択'], ...acMockExams.map(x => [x[0], x[1] + ' (' + x[2] + ')', x[2]]), ['other', 'Other', 'その他']];
+    const acMockChoices = () => [['', 'Select', '選択'], ...acMockExams.map(x => [x[0], x[2], x[2]]), ['other', 'Other', 'その他']];
     const acMockId = r => r.mockExam || acMockExams.find(x => x[2] === r.name || x[1] === r.name)?.[0] || (String(r.name || '').trim() || r.mockKind ? 'other' : '');
     const acMockKind = r => acMockExams.find(x => x[0] === acMockId(r))?.[3] || r.mockKind || '';
-    const acMockLabel = r => { const x = acMockExams.find(e => e[0] === acMockId(r)); return x ? tr(x[1], x[2]) : r.name || ''; };
+    const acMockLabel = r => { const x = acMockExams.find(e => e[0] === acMockId(r)); return x ? x[2] : r.name || ''; };
     function acSetMock(r, v) {
         const known = acMockExams.find(x => x[0] === v);
         if (acMockExams.some(x => x[2] === r.name || x[1] === r.name))
@@ -1652,7 +1643,7 @@
             acBring(r, 'planned', ['targetScore']);
     }
     const apTargetTitle = () => tr('Target score', '目標スコア');
-    const apScoreChoices = () => [['', 'Select a score', 'スコアを選ぶ'], ...[5, 4, 3, 2, 1].map(n => [String(n), String(n), String(n)])];
+    const apScoreChoices = () => [['', 'Select', '選択'], ...[5, 4, 3, 2, 1].map(n => [String(n), String(n), String(n)])];
     function academicDefaults() {
         return { rows: [
                 { type: 'ielts', src: 'tracker', status: 'taken', month: '2026-10', total: '6.5', listening: '7', reading: '6.5', writing: '6', speaking: '6.5' },
@@ -1717,7 +1708,7 @@
     function academicTestFields(row, i) {
         const def = academicExam[row.type];
         const field = (key, label, opts) => academicField(i, key, label, row[key] || '', opts);
-        const fields = [field('status', tr('Test status', '受験状況'), { choices: academicStates }),
+        const fields = [field('status', tr('Status', '受験状況'), { choices: academicStates }),
             ...((row.status === 'planned' || row.status === 'taken' || acHasMonth(row)) ? [field('month', acMonthTitle(row), { choices: acMonthChoices(row) })] : [])];
         if (row.type === 'ap')
             fields.unshift(field('subject', tr('AP subject', 'APの科目'), { choices: apChoices(row.subject) }));
@@ -1748,13 +1739,13 @@
             fields.push(field('hensachi', tr('Hensachi', '偏差値'), { range: [0, 100, 0] }));
             if (acMockKind(row) === 'common')
                 fields.push(field('percent', tr('Percentage of full marks', '得点率（％）'), { range: [0, 100, 0] }));
-            fields.push(field('judgements', tr('University predictions (A–E), if listed', '志望校と判定（A〜E、あれば）'), { max: 90 }));
+            fields.push(field('judgements', tr('University predictions (A–E)', '志望校と判定（A〜E）'), { max: 90 }));
         }
         else {
             const title = row.type === 'ap' ? tr('AP score received', 'APの受験結果') : row.type === 'ielts' ? tr('Overall band', '総合バンド') : row.type === 'act' ? tr('Composite score', '総合スコア') : row.type === 'eiken' ? tr('Total CSE score', 'CSE総合スコア') : tr('Overall score', '総合スコア');
             fields.push(field('total', title, row.type === 'ap' && (!row.total || /^[1-5]$/.test(String(row.total))) ? { choices: apScoreChoices() } : def[3] ? { range: def[3] } : { max: 20 }));
             if (row.type === 'toeflNew')
-                fields.push(field('comparable', tr('Comparable total (0–120), if on your report', '成績表の換算スコア（0〜120点、記載があれば）'), { range: [0, 120, 1] }));
+                fields.push(field('comparable', tr('Comparable total (0–120)', '換算スコア（0〜120点）'), { range: [0, 120, 1] }));
             def[2].forEach(key => sectionFields.push(field(key, tr(...academicWords[key]), { range: def[4] })));
         }
         return wrap();
@@ -1809,7 +1800,7 @@
         const a = state.academic;
         const families = Object.keys(academicExam).map(type => academicFamily(a, type)).join('');
         const add = !a.picker ? academicActionButton('pick', tr('Add test', '試験を追加'), null) :
-            academicField('new', 'type', tr('Which test?', 'どの試験ですか？'), '', { choices: [['', 'Choose a test', '試験を選ぶ'], ...Object.entries(academicExam).map(([k, v]) => [k, v[0], v[1]])] }) + academicActionButton('cancel', tr('Cancel', 'キャンセル'), null, 'link');
+            academicField('new', 'type', tr('Which test?', 'どの試験ですか？'), '', { choices: [['', 'Select', '選択'], ...Object.entries(academicExam).map(([k, v]) => [k, v[0], v[1]])] }) + academicActionButton('cancel', tr('Cancel', 'キャンセル'), null, 'link');
         return '<section class="records ac-tests"><h3>' + esc(tr('Test scores', '試験の成績')) + '</h3>' + families + '<div class="ac-picker">' + add + '</div></section>' + academicGradeFields(a);
     }
     function academicAdd(a, type) {
@@ -1953,7 +1944,7 @@
         ['sophia', 'Sophia University', '上智大学', 'Tokyo, Japan', '東京・日本']
     ];
     const handoffActivityExamples = {"": ["Planned weekly meetings for 15 members; led a 3-month team project; presented results to 80 students and teachers.", "15人の週1回の活動を計画。3か月のチーム研究を率い、生徒・教員80人の前で発表した。"], "club": ["Vice-captain; ran weekly practice for 20 members; trained 4 new members on club equipment; organized 2 school exhibitions.", "副部長。部員20人の週1回の練習を運営。新入部員4人に機材の使い方を指導し、校内展示を2回企画した。"], "service": ["Volunteered 3 hrs a week at the city library; matched 30+ young readers with books; started a monthly read-aloud for 10 children.", "市立図書館で毎週3時間活動。30人以上の子どもに本を紹介し、10人向けの月1回の読み聞かせ会を始めた。"], "contest": ["Built and tested a model bridge with 3 teammates; redesigned joints after 5 failed tests; placed 4th of 32 teams regionally.", "3人で模型の橋を製作・試験。5回の失敗を経て接合部を改良し、地区大会で32チーム中4位に入った。"], "presentation": ["Surveyed 120 students on sleep habits; analyzed results in a spreadsheet; presented findings and took questions at an assembly.", "生徒120人に睡眠習慣を調査。表計算で分析し、全校集会で発表と質疑応答を行った。"], "leadership": ["Class festival leader; scheduled shifts for 40 classmates; managed a ¥50,000 budget; our booth drew 600 visitors.", "文化祭のクラス責任者。40人の当番表を作成し、5万円の予算を管理。600人が来場した。"], "workshop": ["Built a rain gauge in a 5-day weather workshop; logged daily readings; compared data with 3 teams to find sources of error.", "5日間の気象ワークショップで雨量計を製作。毎日記録し、他の3班とデータを比べて誤差の原因を探った。"], "hobby": ["Self-taught bird drawing; logged 40 species on daily walks; made a 12-page field guide for the school nature club.", "独学で野鳥のスケッチを続け、通学路で40種を記録。12ページの観察ガイドを作り、自然部に提供した。"], "internship": ["2-week museum internship; summarized feedback from 200 visitors; suggested 3 sign changes that the staff adopted.", "博物館で2週間インターン。来館者200人の感想をまとめ、職員に採用された掲示の改善案を3つ提案した。"], "research": ["Compared pond samples from 2 sites over 6 months; identified 25 organisms; charted results; presented at the school science fair.", "2地点の池の水を6か月比較。25種の生物を同定し、結果をグラフにまとめて校内科学展で発表した。"], "teaching": ["Tutored 5 younger students in math each week; wrote 60 practice problems on fractions; 4 of 5 raised test scores 10+ points.", "年下の生徒5人に毎週数学を指導。分数の練習問題を60問作り、5人中4人がテストで10点以上伸びた。"], "publication": ["Staff writer for the school newspaper; interviewed 12 students and teachers; edited 8 articles; helped publish 4 issues a year.", "学校新聞の記者。生徒・教員12人に取材し、記事8本を編集。年4号の発行に携わった。"], "arts": ["Set designer for our class play; painted a 6 m backdrop with 5 classmates; performed for 300 people over 2 days.", "クラス劇の美術担当。5人で幅6mの背景画を制作し、2日間で300人が観劇した。"], "summer": ["2-week summer field program; mapped a 1 km stream with 4 teammates; measured water quality; presented field notes to researchers.", "2週間の夏季フィールド研修。4人で1kmの川を地図にし、水質を測定。研究者に観察記録を発表した。"], "advocacy": ["Surveyed 200 students on cafeteria food waste; reported results to staff; new portion sizes cut waste by about 20%.", "食堂の食品ロスについて生徒200人に調査。職員に報告し、量の見直しでロスを約20％減らした。"], "other": ["Wrote a step-by-step guide for our lab equipment; trained the next group of 6 students; the guide is now used every year.", "実験機材の手順書を作成。次の6人に使い方を教え、手順書は毎年使われるようになった。"]};
-    const handoffAwardTypes = [["", "Choose a type", "種類を選ぶ", "Chosen from 120 entries; designed a low-cost water filter; presented to 3 judges; prize given at a school assembly.", "120件の応募から選出。低コストの浄水器を設計して審査員3人に発表し、全校集会で表彰された。"], ["academic", "Academic", "学業", "Top 5% of about 2,000 students nationwide; solved 3 of 4 proof problems; invited to the next round.", "全国約2,000人中の上位5％。証明問題4問中3問を解き、次の選考に進んだ。"], ["research", "Research", "研究・探究", "1 of 6 winners among 80 posters; compared pond life at 2 sites; answered the judges' questions in English.", "80件のポスター発表から受賞6件に選出。2地点の池の生物を比較し、審査員の質問に英語で答えた。"], ["arts", "Arts", "芸術", "Chosen from 300 entries; poster made from hand-cut paper; shown at the city gallery for 2 weeks.", "300点の応募から選出。切り絵のポスターが市のギャラリーで2週間展示された。"], ["athletics", "Sports", "スポーツ", "2nd of 48 doubles pairs at a Tokyo regional badminton tournament; won 5 matches; qualified for the next level.", "都の地区バドミントン大会ダブルスで48組中2位。5試合に勝ち、上位大会に進んだ。"], ["service", "Community service", "地域活動・奉仕", "Organized a book drive with 8 volunteers; collected 1,200 books for 3 local schools; recognized by the city.", "8人のボランティアと本の寄付活動を企画。1,200冊を集めて地域の3校に寄贈し、市から表彰された。"], ["leadership", "Leadership", "リーダーシップ", "Led a 6-person festival team; our booth served 500 visitors; 1 of 3 students given the school leadership award.", "6人の文化祭チームを率い、500人が来場。校内リーダーシップ賞の3人に選ばれた。"], ["other", "Other", "その他", "Wrote a lab-equipment guide now used by every new group; recognized by the science department.", "実験機材の手順書を作り、新しい班が毎年使用。理科の教員から表彰された。"]];
+    const handoffAwardTypes = [["", "Select", "選択", "Chosen from 120 entries; designed a low-cost water filter; presented to 3 judges; prize given at a school assembly.", "120件の応募から選出。低コストの浄水器を設計して審査員3人に発表し、全校集会で表彰された。"], ["academic", "Academic", "学業", "Top 5% of about 2,000 students nationwide; solved 3 of 4 proof problems; invited to the next round.", "全国約2,000人中の上位5％。証明問題4問中3問を解き、次の選考に進んだ。"], ["research", "Research", "研究・探究", "1 of 6 winners among 80 posters; compared pond life at 2 sites; answered the judges' questions in English.", "80件のポスター発表から受賞6件に選出。2地点の池の生物を比較し、審査員の質問に英語で答えた。"], ["arts", "Arts", "芸術", "Chosen from 300 entries; poster made from hand-cut paper; shown at the city gallery for 2 weeks.", "300点の応募から選出。切り絵のポスターが市のギャラリーで2週間展示された。"], ["athletics", "Sports", "スポーツ", "2nd of 48 doubles pairs at a Tokyo regional badminton tournament; won 5 matches; qualified for the next level.", "都の地区バドミントン大会ダブルスで48組中2位。5試合に勝ち、上位大会に進んだ。"], ["service", "Community service", "地域活動・奉仕", "Organized a book drive with 8 volunteers; collected 1,200 books for 3 local schools; recognized by the city.", "8人のボランティアと本の寄付活動を企画。1,200冊を集めて地域の3校に寄贈し、市から表彰された。"], ["leadership", "Leadership", "リーダーシップ", "Led a 6-person festival team; our booth served 500 visitors; 1 of 3 students given the school leadership award.", "6人の文化祭チームを率い、500人が来場。校内リーダーシップ賞の3人に選ばれた。"], ["other", "Other", "その他", "Wrote a lab-equipment guide now used by every new group; recognized by the science department.", "実験機材の手順書を作り、新しい班が毎年使用。理科の教員から表彰された。"]];
     const handoffHint = (pair, ja) => ja ? '例：' + pair[1] : 'e.g. ' + pair[0];
     const handoffActivityHint = (type, ja) => handoffHint(Object.hasOwn(handoffActivityExamples, type) ? handoffActivityExamples[type] : handoffActivityExamples[''], ja);
     const handoffAwardRow = key => handoffAwardTypes.find(r => r[0] === key) || handoffAwardTypes[0];
@@ -2070,7 +2061,7 @@
         return '<div class="rrow rmain"><span>' + esc(label) + '</span>' + planButton('restore', tr('Undo', '元に戻す'), attrs, 'link') + '</div>';
     }
     function planGradeLabel(grade) {
-        return grade === 6 ? tr('Grade 6', '小6') : grade < 10 ? 'M' + (grade - 6) : 'H' + (grade - 9);
+        return grade === 6 ? tr('Grade 6', '小6') : grade < 10 ? tr('M', '中') + (grade - 6) : tr('H', '高') + (grade - 9);
     }
     function planGradeSummary(row) {
         return (row.grades || []).filter(n => n >= 6 && n <= 11).map(planGradeLabel).join(tr(', ', '・'));
@@ -2116,7 +2107,7 @@
         const gradeSummary = planGradeSummary(row);
         const time = field('start', 'Start date or month', '開始日・開始月', { hint: '2025-04' }) + field('end', 'End date or month', '終了日・終了月', { hint: tr('Leave blank if ongoing', '継続中なら空欄でOK') });
         const h3 = planField(attrs, 'h3Plan', tr('Continue in H3 next year? (optional)', '来年度のH3でも続ける予定ですか？（任意）'), row.h3Plan, { items: [
-                ['', 'Select', '選択'], ['yes', 'Plan to continue in H3', 'H3でも続ける予定'], ['unsure', 'Not sure yet', 'まだ決めていない'], ['no', 'Do not plan to continue', '続ける予定はない']
+                ['', 'Select', '選択'], ['yes', 'Plan to continue in H3', '高3でも続ける予定'], ['unsure', 'Not sure yet', 'まだ決めていない'], ['no', 'Do not plan to continue', '続ける予定はない']
             ] });
         const numericHours = row.hours == null || row.hours === '' || /^\d+(?:\.\d+)?$/.test(String(row.hours).trim());
         const hours = planField(attrs, 'hours', planHoursLabel(row), row.hours, { numeric: numericHours, max: 40 });
@@ -2639,13 +2630,11 @@
                 const first = label.firstChild;
                 if (!first)
                     continue;
-                const text = (first.textContent || '').trim();
-                if (text && !/[?？:：]$/.test(text)) {
-                    if (first.nodeType === 3)
-                        first.textContent = first.textContent.trimEnd() + colon() + ' ';
-                    else if (first.tagName === 'SPAN')
-                        first.textContent = text + colon();
-                }
+                // Form labels carry no colon; the saved cards keep theirs.
+                if (first.nodeType === 3)
+                    first.textContent = first.textContent.replace(/\s*[:：]\s*$/, ' ');
+                else if (first.tagName === 'SPAN')
+                    first.textContent = first.textContent.replace(/\s*[:：]\s*$/, '');
             }
             return t.innerHTML;
         };
@@ -2677,8 +2666,8 @@
                     const opt = Array.from(el.options).find(o => o.value === value);
                     value = opt ? opt.textContent : value;
                 }
-                if (k === 'status' && !value && (row.src === 'tracker' || row.subject || row.name))
-                    value = acNoStatus();
+                if (k === 'status' && !value)
+                    continue;
                 if (k === 'month')
                     value = date(value);
                 const sub = !!el.closest('.ac-section-fields');
@@ -2698,7 +2687,7 @@
             }
             if (missingScores.length)
                 blanks.push(...(!scores.length ? [pick('section scores', '科目・技能別スコア')] : missingScores));
-            return facts(basic) + facts(scores) + texts.map(x => notes(...x)).join('') + missing(blanks);
+            return facts(basic) + facts(scores) + texts.map(x => notes(...x)).join('');
         };
         academicRecord = function (row, i, open, familyTitle, number) {
             const title = open && row.type === 'ap' ? 'AP' : academicName(row), action = open ? 'done' : 'toggle', text = open ? pick('Save', '保存') : pick('Edit', '編集'), id = 'ka-panel-' + i;
@@ -2824,7 +2813,7 @@
             header.classList.add('fu-head');
             const s = planSchool(row.school), interest = getOpt(planInterests, row.interest);
             if (!row.editOpen) {
-                let content = facts([[pick('Location', '所在地'), s ? tr(s[3], s[4]) : ''], [pick('Status', '志望状況'), interest]]);
+                let content = facts([[pick('Status', '志望状況'), interest]]);
                 if (row.source === 'UW' && row.school === 'later')
                     content += notes(pick('University name', '大学名'), pick('Still to confirm', '未確認'));
                 if (row.school === 'other')
@@ -2965,7 +2954,7 @@
             if (kind === 'textarea')
                 s = '<textarea id="' + id(k) + '" data-key="' + k + '" maxlength="3000" rows="2"' + (opts.hint ? ' placeholder="' + e(opts.hint) + '"' : '') + '>' + e(v) + '</textarea>';
             else if (kind === 'select')
-                s = '<select id="' + id(k) + '" data-key="' + k + '" ' + (k === 'type' ? 'required' : '') + '>' + (k === 'unit' && v ? '' : '<option value="">' + (k === 'type' ? langText('Choose a type', '種類を選ぶ') : langText('Select…', '選ぶ')) + '</option>') + '' + Object.entries(opts).map(([a, b]) => '<option value="' + a + '" ' + (v === a ? 'selected' : '') + '>' + e(b) + '</option>').join('') + '</select>';
+                s = '<select id="' + id(k) + '" data-key="' + k + '" ' + (k === 'type' ? 'required' : '') + '>' + (k === 'unit' && v ? '' : '<option value="">' + langText('Select', '選択') + '</option>') + '' + Object.entries(opts).map(([a, b]) => '<option value="' + a + '" ' + (v === a ? 'selected' : '') + '>' + e(b) + '</option>').join('') + '</select>';
             else
                 s = '<input id="' + id(k) + '" data-key="' + k + '" type="' + kind + '" value="' + e(v) + '" ' + (kind === 'number' ? 'min="0" step="any" inputmode="decimal"' : kind === 'text' ? 'maxlength="' + ({ org: 200, location: 120, start: 40, end: 40 }[k] || 250) + '"' : '') + ' ' + (opts.hint ? 'placeholder="' + e(opts.hint) + '"' : '') + (opts.help ? ' aria-describedby="' + opts.help + '"' : '') + '>';
             return '<div class="ca-cell">' + label(k, t) + s + '</div>';
@@ -2985,7 +2974,7 @@
             const present = v => String(v ?? '').trim() !== '';
             const pair = (label, v, col) => present(v) ? '<div class="rs-pair rs-' + col + '"><dt>' + e(label) + ':</dt> <dd>' + e(v) + '</dd></div>' : '';
             const part = (k, v) => present(v) ? '<div class="rs-detail"><dt>' + e(k) + ':</dt> <dd>' + e(v) + '</dd></div>' : '';
-            const meta = [pair('Type', r.type === 'other' && r.customTypeLabel?.trim() ? r.customTypeLabel.trim() : types[r.type], r.type === 'other' && r.customTypeLabel?.trim() ? 'type rs-custom-type' : 'type'), pair('School years', r.years.join(', '), 'years'), pair('Continue in H3', plans[r.h3], 'h3')].join('');
+            const meta = [pair('Type', r.type === 'other' && r.customTypeLabel?.trim() ? r.customTypeLabel.trim() : types[r.type], r.type === 'other' && r.customTypeLabel?.trim() ? 'type rs-custom-type' : 'type'), pair('School years', r.years.map(y => langText(y, y === 'Gr. 6' ? '小6' : y.replace('M', '中').replace('H', '高'))).join(langText(', ', '、')), 'years'), pair('Continue in H3', plans[r.h3], 'h3')].join('');
             const h = r.unit === 'week' ? r.freqHours : '', w = r.weeks, empty = langText('Not listed', '未入力');
             const estimates = pair('Hours per week', h, 'hours') + pair('Weeks per year', w, 'weeks');
             const extra = [['Time of year', seasons[r.season]], ['Title or position', r.position], ['Organization name', r.org], ['Location (city or town)', r.location], [langText('Notes', 'メモ'), r.notes]];
@@ -3267,11 +3256,11 @@
                 box.lang = ja ? 'ja' : 'en';
             const dict = {
                 'Remove activity': '活動を削除', 'Title or position': '役職', 'Organization name': '団体名', 'Location (city or town)': '活動場所（市区町村）', 'Not listed': '未入力',
-                'Continue in H3': 'H3でも続ける予定', 'Activities': '活動', 'My Data': '自分の記録', 'Activities': '活動', 'My activities': '自分の活動', 'Add activity': '活動を追加', 'View example': '記入例を見る', 'Example activity': '活動の記入例', 'Close example': '記入例を閉じる',
+                'Continue in H3': '高3でも続ける予定', 'Activities': '活動', 'My Data': '自分の記録', 'Activities': '活動', 'My activities': '自分の活動', 'Add activity': '活動を追加', 'View example': '記入例を見る', 'Example activity': '活動の記入例', 'Close example': '記入例を閉じる',
                 'This example won’t be added to your activities.': 'この記入例は自分の活動には追加されません。', 'Only the activity name and type are required.': '必須なのは活動名と種類だけです。',
                 'Save': '保存', 'Edit': '編集', 'Cancel': 'キャンセル', 'Remove': '削除', 'Undo': '元に戻す', 'Continue editing': '編集を続ける', 'Saved': '保存済み', 'Unsaved changes': '未保存の変更',
-                'Activity name': '活動名', 'Type': '種類', 'School years': '学年', 'Years you took part': '参加した学年', 'Choose years': '学年を選ぶ', 'Do you plan to continue in H3?': 'H3でも続ける予定ですか？', 'Will you keep doing this in H3?': 'H3でもこの活動を続けますか？',
-                'Plans to continue in H3': 'H3でも続ける予定', 'H3 undecided': 'H3は未定', 'Doesn’t plan to continue in H3': 'H3では続けない予定', '(required)': '（必須）',
+                'Activity name': '活動名', 'Type': '種類', 'School years': '学年', 'Years you took part': '参加した学年', 'Choose years': '学年を選ぶ', 'Do you plan to continue in H3?': '高3でも続ける予定ですか？', 'Will you keep doing this in H3?': '高3でもこの活動を続けますか？',
+                'Plans to continue in H3': '高3でも続ける予定', 'H3 undecided': '高3は未定', 'Doesn’t plan to continue in H3': '高3では続けない予定', '(required)': '（必須）',
                 'Dates and hours': '期間と活動時間', 'Dates': '活動期間', 'Start date': '開始日', 'End date': '終了日', 'A month is enough. If you still take part, leave the end date blank.': '年月だけでも入力できます。今も続けている場合、終了日は空欄のままで大丈夫です。',
                 'Hours per week': '週あたりの時間', 'Hours per month': '月あたりの時間', 'Weeks per year': '年間の活動週数', 'Weeks per month': '月あたりの活動週数', 'Per week': '週あたり', 'Per month': '月あたり',
                 'Period for hours': '活動時間の単位', 'In a typical month, how many weeks did you take part?': '普段は月に何週間ほど活動しましたか？', 'Time of year': '活動時期', 'How did your hours change?': '時期によって活動時間はどう変わりましたか？', 'How your hours changed': '活動時間の変化',
@@ -4165,7 +4154,7 @@
             ['story', 'My story', '自分のこと', 'I lived in Singapore for six years before moving back to Japan.', '日本に帰国する前、シンガポールに6年間住んでいました。'],
             ['personality', 'My personality', '自分の性格', "I'm a little shy at first, but I love talking once I get to know someone.", '最初は少し人見知りしますが、仲良くなると話すのが大好きです。'],
             ['languages', 'My languages', '使っている言葉', 'I speak Japanese at home, English with my friends, and a little Chinese.', '家では日本語、友だちとは英語で話します。中国語も少し話せます。'],
-            ['fun', 'Fun facts', 'ちょっとした特技', "I can solve a Rubik's Cube in under a minute!", 'ルービックキューブを1分以内でそろえられます！']
+            ['fun', 'Special skills', 'ちょっとした特技', "I can solve a Rubik's Cube in under a minute!", 'ルービックキューブを1分以内でそろえられます！']
         ];
         const C = k => categories.find(c => c[0] === k), topic = k => { const c = C(k); return c ? tr(c[1], c[2]) : ''; };
         const prompt = k => { const c = C(k); return c ? tr('e.g. ' + c[3], '例：' + c[4]) : ''; };
@@ -4214,27 +4203,27 @@
         const clsSave = 'ui-save secondary';
         const form = d => {
             const opts = allowed(d).map(c => '<option value="' + e(c[0]) + '"' + (d.category === c[0] ? ' selected' : '') + '>' + e(topic(c[0])) + '</option>').join('') +
-                '<option value="custom"' + (d.category === 'custom' ? ' selected' : '') + '>' + T('Something else…', '自分で項目名をつける…') + '</option>';
-            return '<div class="nq-form ui-editor" data-personal-editor="snippet"><div class="upr-head"><h3>' + (d.id ? T('Edit', 'ひとことを編集') : T('Something about you', '新しいひとこと')) + '</h3><div class="ui-actions">' +
+                '<option value="custom"' + (d.category === 'custom' ? ' selected' : '') + '>' + T('Add my own label…', '自分で項目名をつける…') + '</option>';
+            return '<div class="nq-form ui-editor" data-personal-editor="snippet"><div class="upr-head"><h3>' + (d.id ? T('Edit snippet', 'ひとことを編集') : T('New snippet', '新しいひとこと')) + '</h3><div class="ui-actions">' +
                 B('nq-cancel', 'Cancel', 'キャンセル') + B('nq-save', 'Save', '保存', canStore(d) ? '' : 'disabled', clsSave) + '</div></div><div class="ui-fields">' +
                 '<select id="nq-topic" data-opening-field="qs_topic" aria-label="' + T('Topic', '項目') + '">' + opts + '</select>' +
                 '<div id="nq-custom-field"' + (d.category === 'custom' ? '' : ' hidden') + '><input id="nq-custom" data-opening-field="qs_custom" maxlength="80" placeholder="' + T('My label', '自分の項目名') + '" aria-label="' + T('My label', '自分の項目名') + '" value="' + e(d.customLabel) + '"></div>' +
-                '<textarea class="ui-wide" id="nq-text" data-opening-field="qs_text" rows="2" maxlength="240" aria-label="' + T('About you', 'ひとこと') + '" placeholder="' + e(prompt(d.category)) + '">' + e(d.text) + '</textarea></div>' +
+                '<textarea class="ui-wide" id="nq-text" data-opening-field="qs_text" rows="2" maxlength="240" aria-label="' + T('Your snippet', 'ひとこと') + '" placeholder="' + e(prompt(d.category)) + '">' + e(d.text) + '</textarea></div>' +
                 '<p role="alert" id="nq-error" hidden></p>' + (d.id ? B('nq-remove', 'Remove', '削除', 'data-snippet="' + e(d.id) + '"', 'link upr-remove') : '') + '</div>';
         };
         function snippets() {
             const d = draft(), active = isOpen(d), o = state.opening;
             const list = rows().map(r => '<li class="nq-row' + (active && d.id === r.id ? ' upr-inline' : ' ui-card') + '">' + (active && d.id === r.id ? form(d) :
                 '<div><strong>' + e(label(r)) + '</strong><p>' + e(r.text) + '</p></div>' + (!active && !prof(o) ? B('nq-edit', 'Edit', '編集', 'id="' + e(snButtonId(r.id)) + '" data-snippet="' + e(r.id) + '"') : '')) + '</li>').join('');
-            return '<section class="nq-section" aria-labelledby="nq-heading"><h2 id="nq-heading">' + T('More about you', 'ひとことプロフィール') + ' <small>' + T('(optional)', '（任意）') + '</small></h2>' +
+            return '<section class="nq-section" aria-labelledby="nq-heading"><h2 id="nq-heading">' + T('Quick snippets', 'ひとことプロフィール') + ' <small>' + T('(optional)', '（任意）') + '</small></h2>' +
                 (list ? '<ul class="nq-list">' + list + '</ul>' : '') + (removed ? '<div class="nq-undo">' + T('Snippet removed.', 'ひとことを削除しました。') + ' ' + B('nq-undo', 'Undo', '元に戻す', 'id="nq-undo"') + '</div>' : '') +
-                (active ? (d.id ? '' : form(d)) : prof(o) ? '' : B('nq-add', 'Add something about you', 'ひとことを追加', 'id="nq-add"', 'secondary')) + '</section>';
+                (active ? (d.id ? '' : form(d)) : prof(o) ? '' : B('nq-add', 'Add snippet', 'ひとことを追加', 'id="nq-add"', 'secondary')) + '</section>';
         }
         openingContent = function (page) {
             if (page !== 'intro')
                 return priorPage(page);
             const o = state.opening, p = prof(o), active = isOpen(draft()), heading = T('Introduction', '自己紹介');
-            const intro = !p ? '<article class="ui-card upr-profile"><div class="upr-head"><h2>' + heading + '</h2>' + (!active ? B('nq-profile-edit', 'Edit', '編集', 'id="nq-profile-edit"') : '') + '</div><dl class="r1-facts"><div><dt>' + T('Preferred name', '呼んでほしい名前') + '</dt><dd>' + e(addressName(o)) + (String(o.preferred_name ?? '').trim() ? '' : ' ' + T('(from school records)', '（学校の記録より）')) + '</dd></div>' + (o.intro ? '<div><dt>' + T('About me', '自己紹介') + '</dt><dd>' + e(o.intro) + '</dd></div>' : '') + '</dl></article>' :
+            const intro = !p ? '<article class="ui-card upr-profile"><div class="upr-head"><h2>' + heading + '</h2>' + (!active ? B('nq-profile-edit', 'Edit', '編集', 'id="nq-profile-edit"') : '') + '</div><dl class="r1-facts"><div><dt>' + T('Preferred name', '呼んでほしい名前') + '</dt><dd>' + e(addressName(o)) + '</dd></div>' + (o.intro ? '<div><dt>' + T('About me', '自己紹介') + '</dt><dd>' + e(o.intro) + '</dd></div>' : '') + '</dl></article>' :
                 '<article class="ui-editor upr-profile"><div class="upr-head"><h2>' + heading + '</h2><div class="ui-actions">' + B('nq-profile-cancel', 'Cancel', 'キャンセル') + B('nq-profile-save', 'Save', '保存', '', clsSave) + '</div></div><div class="ui-fields"><label class="field"><span>' + T('What would you like your teachers to call you?', '先生にどう呼んでほしいですか？') + '</span><input id="opening-preferred-name" maxlength="60" data-opening-field="qs_name" placeholder="' + e(demoRoster.firstName) + '" value="' + e(p.name) + '"></label>' +
                     '<label class="field ui-wide"><span>' + T('Introduce yourself (optional)', '自己紹介（任意）') + '</span><textarea id="opening-intro" rows="2" maxlength="240" data-opening-field="qs_intro" placeholder="' + T('e.g. I draw birds on my walk to school.', '例：通学路で見かけた鳥の絵を描いています。') + '">' + e(p.intro) + '</textarea></label></div><p role="alert" id="nq-error" hidden></p></article>';
             return '<div class="nq-about">' + intro + snippets() + '</div>';
@@ -4417,7 +4406,7 @@
             const a = state.academic;
             const add = academicActionButton('pick', trv('Add test', '試験を追加'), null, 'secondary nx-add-test');
             const picker = a.picker ? '<div class="ac-picker nx-picker">' +
-                academicField('new', 'type', trv('Which test?', 'どの試験ですか？'), '', { choices: [['', 'Choose a test', '試験を選ぶ'], ...Object.entries(academicExam).map(([k, v]) => [k, v[0], v[1]])] }) +
+                academicField('new', 'type', trv('Which test?', 'どの試験ですか？'), '', { choices: [['', 'Select', '選択'], ...Object.entries(academicExam).map(([k, v]) => [k, v[0], v[1]])] }) +
                 academicActionButton('cancel', trv('Cancel', 'キャンセル'), null, 'link') + '</div>' : '';
             const undo = a.removed ? '<div class="fu-actions nx-test-undo"><span>' + esc(trv('Test removed', '試験を削除しました')) + '</span>' +
                 academicActionButton('undo', trv('Undo', '元に戻す'), null, 'link', a.removed.row?.type || '') + '</div>' : '';
@@ -4912,7 +4901,7 @@
         const item = (title, fields = []) => ({ title: text(title), fields: fields.map(([label, v]) => [label, text(v)]).filter(([, v]) => v !== '') });
         const answers = fields => { const r = item('', fields); return r.fields.length ? [r] : []; };
         const unit = (page, title, items) => ({ page, title, items });
-        const gradeLabel = v => /^(?:6|7|8|9|10|11)$/.test(String(v)) ? planGradeLabel(Number(v)) : text(v);
+        const gradeLabel = v => /^(?:6|7|8|9|10|11)$/.test(String(v)) ? planGradeLabel(Number(v)) : tr(text(v), text(v).replace(/^M(?=\d)/, '中').replace(/^H(?=\d)/, '高'));
         const joined = list => list.filter(Boolean).join(tr(', ', '、'));
         const date = v => {
             const raw = text(v), m = /^(\d{4})-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/.exec(raw);
@@ -4926,7 +4915,7 @@
         const snippetTopics = [
             ['hobby', 'Hobbies', '趣味'], ['special', 'Special interests', '特に興味があること'],
             ['story', 'My story', '自分のこと'], ['personality', 'My personality', '自分の性格'],
-            ['languages', 'My languages', '使っている言葉'], ['fun', 'Fun facts', 'ちょっとした特技'],
+            ['languages', 'My languages', '使っている言葉'], ['fun', 'Special skills', 'ちょっとした特技'],
             ['interest', 'Current interests', '最近の関心'], ['values', 'What matters to me', '大事にしていること'],
             ['friends', 'What friends know', '友だちが知っていること']
         ];
@@ -4935,12 +4924,12 @@
         const snippets = live(o.quickSnippets).map(r => [
             (r.category === 'custom' ? text(r.customLabel) : opt(snippetTopics, r.category)) || tr('Snippet', 'ひとこと'), r.text
         ]);
-        const snippetItem = item(tr('More about you', 'ひとことプロフィール'), snippets);
+        const snippetItem = item(tr('Quick snippets', 'ひとことプロフィール'), snippets);
         if (snippetItem.fields.length)
             about.push(snippetItem);
         const tests = live(a.rows).filter(r => Object.hasOwn(academicExam, r.type)).map(r => {
             const def = academicExam[r.type], name = r.type === 'ap' ? apTitle(r) : tr(def[0], def[1]), fields = [];
-            fields.push([tr('Status', '受験状況'), (r.status || r.src === 'tracker' || r.subject || r.name) ? acStatus(r) : ''], [acMonthTitle(r), acHasMonth(r) ? date(r.month) : '']);
+            fields.push([tr('Status', '受験状況'), r.status ? acStatus(r) : ''], [acMonthTitle(r), acHasMonth(r) ? date(r.month) : '']);
             if (r.type === 'ap' && r.subject && !apKnown(r.subject))
                 fields.push([tr('AP subject', 'APの科目'), apName(r.subject)]);
             if (r.type === 'other' || r.type === 'mock' && acMockId(r) === 'other')
@@ -5008,12 +4997,12 @@
             teaching: '指導・学習支援', publication: '出版・執筆', summer: 'サマープログラム', advocacy: '社会課題への取り組み' };
         const activityKinds = planKinds.map(([key, en, ja]) => [key, en, activityJa[key] || ja]);
         const activities = activityRows().filter(r => text(r.name)).map(r => item(r.name, [
-            [tr('Type', '種類'), (r.type === 'other' && text(r.customTypeLabel) ? text(r.customTypeLabel) : opt(activityKinds, r.type))], [tr('School years', '学年'), joined(rows(r.years).map(y => y === 'Gr. 6' ? tr('Grade 6', '小6') : text(y)))],
-            [tr('Continue in H3', 'H3でも続ける予定'), opt([['yes', 'Yes', 'はい'], ['unsure', 'Not sure yet', 'まだわからない'], ['no', 'No', 'いいえ']], r.h3)],
+            [tr('Type', '種類'), (r.type === 'other' && text(r.customTypeLabel) ? text(r.customTypeLabel) : opt(activityKinds, r.type))], [tr('School years', '学年'), joined(rows(r.years).map(y => y === 'Gr. 6' ? tr('Grade 6', '小6') : tr(text(y), text(y).replace(/^M(?=\d)/, '中').replace(/^H(?=\d)/, '高'))))],
+            [tr('Continue in H3', '高3でも続ける予定'), opt([['yes', 'Yes', 'はい'], ['unsure', 'Not sure yet', 'まだわからない'], ['no', 'No', 'いいえ']], r.h3)],
             [tr('What you did', '活動内容'), r.role],
             [tr('Hours per week', '週あたりの時間'), r.unit === 'week' ? r.freqHours : ''],
             [tr('Weeks per year', '年間の活動週数'), r.weeks],
-            [tr('Start date', '開始日'), date(r.start)], [tr('End date', '終了日'), date(r.end)],
+            [tr('Start month', '開始年月'), date(r.start)], [tr('End month', '終了年月'), date(r.end)],
             [tr('Time of year', '活動時期'), opt([['school', 'During the school year', '学期中'], ['break', 'During school breaks', '学校の休み中'], ['year', 'Throughout the year', '通年']], r.season)],
             [tr('Title or position', '役職'), r.position], [tr('Organization name', '団体名'), r.org], [tr('Location (city or town)', '活動場所（市区町村）'), r.location],
             [tr('Notes', 'メモ'), r.notes]
@@ -5024,7 +5013,7 @@
                 return [];
             const years = rows(r.grades).length ? joined(r.grades.map(gradeLabel)) : r.Grade_Level;
             const details = typeof r.reason === 'string' ? r.reason : typeof r.Short_Description === 'string' ? r.Short_Description : text(r.details);
-            return [item(title, [[tr('Date', '受賞日'), date(r.when)], [tr('Award type', '賞の種類'), handoffAwardName(r)], [tr('Recognition level', '表彰の規模'), opt(planLevels, r.level) || text(r.level)],
+            return [item(title, [[tr('Award month', '受賞年月'), date(r.when)], [tr('Award type', '賞の種類'), handoffAwardName(r)], [tr('Recognition level', '表彰の規模'), opt(planLevels, r.level) || text(r.level)],
                     [tr('School years', '学年'), years], [tr('Details', '詳細'), details]])];
         });
         const geography = answers([[tr('Where are you thinking of applying?', '国内と海外、どちらの大学を考えていますか？'), openingAnswerText('paths', o.answers.paths)],
@@ -5042,8 +5031,8 @@
                 for (const child of live(planChildren(r))) {
                     const title = text(planText(child)), lang = text(planProgramLanguage(child));
                     if (title || lang)
-                        fields.push([tr('Faculty or program', '学部・専攻'),
-                            (title || tr('Program', '学部・専攻')) + (lang ? ' · ' + lang : '')]);
+                        fields.push([tr('Faculty or program', '学部・プログラム'),
+                            (title || tr('Program', '学部・プログラム')) + (lang ? ' · ' + lang : '')]);
                 }
             }
             return [item(name, fields)];
@@ -5239,7 +5228,7 @@
         function testFields(d, i) {
             const row = d.data, src = document.createElement('template'), parts = { identity: [], timing: [], result: [], sections: [] };
             if (d.index < 0) {
-                parts.identity.push(academicField('new', 'type', tr('Test:', '試験：'), row.type || '', { choices: [['', 'Select a test', '試験を選ぶ'], ...Object.entries(academicExam).map(([k, v]) => [k, v[0], v[1]])] }));
+                parts.identity.push(academicField('new', 'type', tr('Test', '試験'), row.type || '', { choices: [['', 'Select', '選択'], ...Object.entries(academicExam).map(([k, v]) => [k, v[0], v[1]])] }));
             }
             if (row.type && Object.hasOwn(academicExam, row.type)) {
                 src.innerHTML = academicTestFields(row, i);
@@ -5262,8 +5251,9 @@
                 }
             }
             const band = (k) => parts[k].length ? '<div class="ua-fields ua-' + k + ' ui-fields">' + parts[k].join('') + '</div>' : '';
-            const points = parts.result.length || parts.sections.length;
-            return band('identity') + band('timing') + (points ? '<fieldset class="ua-score-block"><legend>' + label('Scores', 'スコア') + '</legend>' + band('result') + band('sections') + '</fieldset>' : '');
+            const points = parts.result.length + parts.sections.length;
+            // A test with one score shows the box alone; a "Scores" heading is kept for tests with several.
+            return band('identity') + band('timing') + (points === 1 ? band('result') + band('sections') : points ? '<fieldset class="ua-score-block"><legend>' + label('Scores', 'スコア') + '</legend>' + band('result') + band('sections') + '</fieldset>' : '');
         }
         function testEditor(d) {
             const a = state.academic, i = d.index === -1 ? a.rows.length : d.index, name = d.index < 0 ? tr('New test', '新しい試験') : testName(a.rows[i]);
@@ -5302,7 +5292,7 @@
             if (!d)
                 return '<article class="fu-record ui-card ua-grade"><header class="ua-head">' + gradeRead(a, p) + ctl(act, editText(), 'aria-label="' + esc(editText() + ' ' + name) + '"', 'link fu-edit') + '</header></article>';
             const x = d.data;
-            const field = (key, en, ja, opts) => academicField('g', key, tr(en + ':', ja + '：'), x[key] || '', opts);
+            const field = (key, en, ja, opts) => academicField('g', key, tr(en, ja), x[key] || '', opts);
             const items = p === 'gpa' ?
                 field('grade', 'GPA out of 5.0 (optional)', '評定平均（5.0満点・任意）', { range: [0, 5, .1], hint: tr('e.g. 4.3', '例：4.3'), message: tr('Enter your GPA out of 5.0, like 4.3.', '評定平均を5.0満点で入力してください（例：4.3）。') }) :
                 field('standing', 'Estimated class rank', '学年での順位（目安）', { choices: academicBands });
@@ -5741,7 +5731,7 @@
         const schoolV = r => ({ school: r?.school || '', custom: r?.custom || '', interest: r ? r.interest || '' : 'keep' }), progV = r => ({ name: r ? planText(r) : '', lang: r?.language || '' });
         function schoolEditor(d) {
             const l = L(), r = U()[d.i], v = d.v, label = r?.source && !r.school ? aliasLabel(r) : l.school;
-            return ef(r ? planSchoolName(r) || l.school : T('New university', '新しい大学'), field(label, '<select data-up-key="school">' + schoolSelect(r, v.school, T('Select a university', '大学を選択')) + '</select>') + (v.school === 'other' ? field(l.school, tb('custom', v.custom, T('e.g. University of Toronto', '例：トロント大学'))) : '') + field(l.interest, control('interest', planInterests, v.interest)), !!r);
+            return ef(r ? planSchoolName(r) || l.school : T('New university', '新しい大学'), field(label, '<select data-up-key="school">' + schoolSelect(r, v.school, T('Select', '選択')) + '</select>') + (v.school === 'other' ? field(l.school, tb('custom', v.custom, T('e.g. University of Toronto', '例：トロント大学'))) : '') + field(l.interest, control('interest', planInterests, v.interest)), !!r);
         }
         const progEditor = d => ef(d.j < 0 ? T('New faculty or program', '新しい学部・プログラム') : L().program, field(L().program, tb('name', d.v.name, T('e.g. Environmental Studies', '例：環境学'))) + field(L().language, control('lang', planLanguages, d.v.lang)), d.j >= 0);
         function schools() {
@@ -5754,7 +5744,7 @@
                 const name = planSchoolName(r) || l.school, unresolved = !r.school || r.school === 'later', a = id(i), record = planSchool(r.school);
                 if (unresolved && r.source)
                     return copen(name, '') + '<label class="up-alias"><span class="up-sr">' + E(aliasLabel(r)) + '</span><select data-up-key="alias" ' + a + ' ' + disabled() + '>' + schoolSelect(r, '', aliasLabel(r)) + '</select></label></article>';
-                let body = copen(name, ed('school', name, a)) + line(T('Location', '所在地'), record ? T(record[3], record[4]) : '') + line(l.interest, openingAnswerTextPlan(planInterests, r.interest));
+                let body = copen(name, ed('school', name, a)) + line(l.interest, openingAnswerTextPlan(planInterests, r.interest));
                 const progs = planChildren(r), editing = d?.kind === 'program' && d.i === i ? d.j : null;
                 const trs = progs.map((p, j) => p.removed || editing === j ? '' : '<tr><th scope="row">' + E(planText(p)) + '</th><td>' + E(openingAnswerTextPlan(planLanguages, p.language)) + '</td><td class="r1-act">' + ed('program', planText(p), id(i, j)) + '</td></tr>').join('');
                 body += '<section class="up-children r1-programs"><h4>' + E(l.programs) + '</h4>' + (trs ? '<table class="r1-table"><thead><tr><th scope="col">' + E(l.program) + '</th><th scope="col">' + E(l.language) + '</th><th scope="col"><span class="up-sr">' + E(T('Edit', '編集')) + '</span></th></tr></thead><tbody>' + trs + '</tbody></table>' : '');
@@ -6142,7 +6132,11 @@
 #ksk-return-checkin .r1-audience{display:block;color:var(--sub);margin:-.1rem 0 .2rem}
 .r1-help-log{margin-top:1.4rem}.r1-help-log h2{font-size:1rem;margin:0 0 .3rem}.r1-help-log ul{list-style:none;margin:0;padding:0}
 .r1-help-log li{border-top:1px solid var(--line);padding:.55rem 0}.r1-help-log small{color:var(--sub)}.r1-help-log p{margin:.15rem 0 0;overflow-wrap:anywhere}
-#ksk-return-checkin .ac-check{display:flex!important;flex-direction:row!important;align-items:center;gap:.5rem}
+#ksk-return-checkin .ac-check{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:.5rem}
+#ksk-return-checkin .ac-check input[type=checkbox]{width:1.15rem!important;height:1.15rem!important;min-width:0!important;min-height:0!important;flex:none;margin:0;padding:0;accent-color:var(--green)}
+#ksk-return-checkin .ac-check>span{flex:1 1 auto;min-width:0}
+#ksk-return-checkin .ua-result>.field:only-child{grid-column:span 2}
+#ksk-return-checkin .ua-identity>.field:has([data-ac-key=mockExam]){grid-column:1/-1}
 #ksk-return-checkin .ca-dates{margin-top:.6rem}</style>
 <script>(() => {
     // Every editor renders its Save/Cancel row inside its header; move that row to the end of the editor,
